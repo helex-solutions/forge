@@ -1,0 +1,20 @@
+{
+  "identifier": { "id": "0e17b74c-test" },
+  "created": "2026-06-04T14:17:18.000",
+  "startTime": "2026-05-29T23:19:04",
+  "stopTime": "2026-05-30T08:13:00",
+  "name": "",
+  "deviceId": "D3370E2E",
+  "durationMillis": 32013359,
+  "calories": 862,
+  "carboPercentage": 19,
+  "fatPercentage": 81,
+  "proteinPercentage": 0,
+  "hrMax": 100,
+  "hrAvg": 52,
+  "timezoneOffsetMinutes": 120,
+  "sport": { "id": "16" },
+  "product": { "modelName": "Polar Vantage V3" },
+  "trainingLoadReport": { "cardioLoad": 2.48647 },
+  "exercises": [{ "routes": [] }]
+}

@@ -1,0 +1,45 @@
+{
+    // Java
+    //
+    // Spotless + palantir-java-format (see build.gradle.kts) is the source
+    // of truth for Java formatting. The VS Code Java extension has no
+    // Eclipse-compatible profile that matches palantir-java-format, so we
+    // do NOT wire `java.format.settings.url`. Run `./gradlew spotlessApply`
+    // (or the "forge: spotlessApply" VS Code task) before committing.
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.saveActions.organizeImports": true,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-25",
+            "default": true
+        }
+    ],
+    "java.test.config": {
+        "vmArgs": ["-Dfile.encoding=UTF-8"]
+    },
+
+    // Editor — aligned with .editorconfig
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [120],
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+
+    // Per-language overrides
+    "[yaml]": { "editor.tabSize": 2 },
+    "[json]": { "editor.tabSize": 2 },
+    "[markdown]": { "files.trimTrailingWhitespace": false },
+
+    // Hide build output from the file tree / search
+    "files.exclude": {
+        "**/.gradle": true,
+        "**/build": true,
+        "**/.scratch": true
+    },
+
+    // Gradle
+    "gradle.nestedProjects": false
+}

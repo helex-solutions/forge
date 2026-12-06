@@ -1,0 +1,4 @@
+# Read and write: every element that did not come back as it was, over all types, most frequent first.
+# Written by ./gradlew :forge-core:readWriteCorpus -Prelease=R6 (ReadWriteCorpus). Do not edit.
+# - lost, + added, ~ changed, # a list of another length.
+# release	element	examples

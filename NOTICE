@@ -1,0 +1,50 @@
+Forge
+Copyright 2025-2026 Helex Solutions
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It includes, or is generated from, third-party material listed below. That
+material keeps its own terms; nothing here relicenses it.
+
+-------------------------------------------------------------------------------
+HL7 FHIR(R) specification and HL7 Terminology (THO)
+-------------------------------------------------------------------------------
+
+forge-definitions-r5 and forge-definitions-r6 redistribute FHIR R5 and R6
+StructureDefinitions, ValueSets and CodeSystems, and the Java models in
+forge-model and forge-core are generated from them. The HL7 standard extension classes in forge-hl7-extensions are
+generated from the hl7.fhir.uv.extensions.r5 package, under the same terms.
+
+  HL7(R) FHIR(R) specification, (c) HL7 International, made available under
+  Creative Commons "No Rights Reserved" (CC0 1.0).
+  https://hl7.org/fhir/R5/license.html
+
+  HL7 Terminology (THO), (c) 1989+ HL7 International, made available under
+  CC0 1.0. https://terminology.hl7.org/license.html
+
+Forge is a derivative work. It is not the HL7 FHIR specification, it does not
+redefine FHIR conformance, and it is not endorsed by HL7 International. Each
+redistributed resource keeps its own `copyright` element.
+
+-------------------------------------------------------------------------------
+Third-party terminologies
+-------------------------------------------------------------------------------
+
+FHIR and CDA content refers to code systems owned by third parties. Neither
+this project nor HL7 grants any rights to them.
+
+  SNOMED CT(R), (c) SNOMED International. Use of SNOMED CT needs a licence
+  from SNOMED International or a national release centre.
+  LOINC(R), (c) Regenstrief Institute, Inc. and the LOINC Committee, available
+  at no cost under https://loinc.org/license. LOINC is a registered United
+  States trademark of Regenstrief Institute, Inc.
+  UCUM, (c) Regenstrief Institute, Inc. and the UCUM Organization.
+  https://ucum.org/trac/wiki/TermsOfUse
+  DICOM(R), (c) NEMA. ICD, (c) World Health Organization.
+
+-------------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------------
+
+HL7, FHIR, CDA and the FHIR [FLAME DESIGN] are the registered trademarks of
+Health Level Seven International and their use does not constitute endorsement
+by HL7.

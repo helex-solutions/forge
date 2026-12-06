@@ -1,0 +1,5 @@
+# SonarQube security-hotspot reviews for forge. One row per hotspot, keyed by rule + file +
+# the flagged line's trimmed text (not its number, so a review survives line drift and a
+# later export). verdict: SAFE (reviewed, no change) | FIXED | TO_FIX.
+# No scan of this repository reviewed yet.
+rule	file	code	verdict	reason

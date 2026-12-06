@@ -1,0 +1,17 @@
+{
+  "bloodPressure": [
+    {
+      "time": "2024-01-15T20:10:00.000",
+      "zoneOffset": "+02:00",
+      "systolic":  { "value": 122, "unit": "mmHg" },
+      "diastolic": { "value": 78,  "unit": "mmHg" },
+      "bodyPosition": "sitting-down",
+      "measurementLocation": "left-upper-arm",
+      "metadata": {
+        "dataOriginPackageName": "com.omronwellness.android",
+        "recordingMethod": "automatically-recorded",
+        "device": { "manufacturer": "Omron", "model": "M7 Intelli IT", "type": "unknown" }
+      }
+    }
+  ]
+}

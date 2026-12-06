@@ -1,0 +1,19 @@
+{
+  "bloodPressure": [
+    {
+      "uid": "sh-bp-001",
+      "startTime": "2024-01-15T20:10:00.000+02:00",
+      "endTime":   "2024-01-15T20:10:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "systolic":  122,
+      "diastolic": 78,
+      "meanArterialPressure": 92.6,
+      "pulseRate": 70,
+      "measurementContext": "left-upper-arm",
+      "device": {
+        "manufacturer": "Omron",
+        "model":        "X4 Smart"
+      }
+    }
+  ]
+}

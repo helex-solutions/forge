@@ -1,0 +1,28 @@
+{
+  "heartRate": [
+    {
+      "uid": "sh-hr-001",
+      "startTime":  "2024-01-15T08:00:00.000+02:00",
+      "endTime":    "2024-01-15T08:00:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "beatsPerMinute": 72,
+      "min": 70,
+      "max": 75,
+      "measurementContext": "resting",
+      "device": {
+        "manufacturer": "Samsung",
+        "model":        "Galaxy Watch6"
+      }
+    },
+    {
+      "uid": "sh-hr-002",
+      "startTime":  "2024-01-15T08:30:00.000+02:00",
+      "endTime":    "2024-01-15T09:00:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "beatsPerMinute": 142,
+      "min": 102,
+      "max": 168,
+      "measurementContext": "exercise"
+    }
+  ]
+}

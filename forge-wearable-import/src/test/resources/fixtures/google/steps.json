@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "startTime": "2024-01-15T08:00:00.000",
+      "endTime":   "2024-01-15T09:00:00.000",
+      "startZoneOffset": "+02:00",
+      "endZoneOffset":   "+02:00",
+      "count": 2143,
+      "metadata": {
+        "dataOriginPackageName": "com.google.android.apps.fitness",
+        "recordingMethod": "automatically-recorded"
+      }
+    },
+    {
+      "startTime": "2024-01-15T09:00:00.000",
+      "endTime":   "2024-01-15T10:00:00.000",
+      "startZoneOffset": "+02:00",
+      "endZoneOffset":   "+02:00",
+      "count": 1856,
+      "metadata": {
+        "dataOriginPackageName": "com.google.android.apps.fitness"
+      }
+    }
+  ]
+}

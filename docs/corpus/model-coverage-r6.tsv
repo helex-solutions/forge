@@ -1,0 +1,8 @@
+# Model coverage: every element of FHIR R6 a Forge class does not hold as the release defines it.
+# Written by ./gradlew :forge-core:modelCoverage -Prelease=R6 (ModelCoverage) from shapes-r6.tsv. Do not edit.
+# 167 types with a class, 165 of them whole; 5 elements not held as defined. No class: 8 (BackboneType, Base, CanonicalResource, DataType, DomainResource, MetadataResource, PrimitiveType, Resource).
+ElementDefinition.defaultValueDosage	the class of Dosage both releases share; R6's shape is Dosage.R6
+ElementDefinition.fixedDosage	the class of Dosage both releases share; R6's shape is Dosage.R6
+ElementDefinition.patternDosage	the class of Dosage both releases share; R6's shape is Dosage.R6
+ElementDefinition.example.valueDosage	the class of Dosage both releases share; R6's shape is Dosage.R6
+Extension.valueDosage	the class of Dosage both releases share; R6's shape is Dosage.R6

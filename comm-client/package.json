@@ -1,0 +1,91 @@
+{
+  "name": "@helex-solutions/comm-client",
+  "version": "0.1.0",
+  "description": "STOMP-over-WebSocket client for the HelexEMR realtime gateway (COMM module). Framework-agnostic core + optional React adapter.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/helex-solutions/forge.git",
+    "directory": "comm-client"
+  },
+  "homepage": "https://github.com/helex-solutions/forge/tree/main/comm-client",
+  "bugs": {
+    "url": "https://github.com/helex-solutions/forge/issues"
+  },
+  "author": "Helex Solutions",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PUBLISHING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit",
+    "clean": "rm -rf dist out-tsc test-output node_modules/.vite",
+    "prepublishOnly": "npm run clean && npm run test && npm run build"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "^7.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "~5.9.2",
+    "vite": "^8.3.8",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "helex",
+    "emr",
+    "comm",
+    "stomp",
+    "websocket",
+    "realtime",
+    "react"
+  ]
+}

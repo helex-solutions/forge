@@ -1,0 +1,18 @@
+# Model coverage: every element of FHIR R4 a Forge class does not hold as the release defines it.
+# Written by ./gradlew :forge-core:modelCoverage -Prelease=R4 (ModelCoverage) from shapes-r4.tsv. Do not edit.
+# 169 types with a class, 167 of them whole; 15 elements not held as defined. No class: 20 (CatalogEntry, DocumentManifest, DomainResource, EffectEvidenceSynthesis, Media, MedicinalProduct, MedicinalProductAuthorization, MedicinalProductContraindication, MedicinalProductIndication, MedicinalProductIngredient, MedicinalProductInteraction, MedicinalProductManufactured, MedicinalProductPackaged, MedicinalProductPharmaceutical, MedicinalProductUndesirableEffect, ResearchDefinition, ResearchElementDefinition, Resource, RiskEvidenceSynthesis, SubstanceSpecification).
+ElementDefinition.defaultValueSampledData	the class of SampledData both releases share; R4's shape is SampledData.R4
+ElementDefinition.defaultValueRelatedArtifact	the class of RelatedArtifact both releases share; R4's shape is RelatedArtifact.R4
+ElementDefinition.defaultValueDosage	the class of Dosage both releases share; R4's shape is Dosage.R4
+ElementDefinition.fixedSampledData	the class of SampledData both releases share; R4's shape is SampledData.R4
+ElementDefinition.fixedRelatedArtifact	the class of RelatedArtifact both releases share; R4's shape is RelatedArtifact.R4
+ElementDefinition.fixedDosage	the class of Dosage both releases share; R4's shape is Dosage.R4
+ElementDefinition.patternSampledData	the class of SampledData both releases share; R4's shape is SampledData.R4
+ElementDefinition.patternRelatedArtifact	the class of RelatedArtifact both releases share; R4's shape is RelatedArtifact.R4
+ElementDefinition.patternDosage	the class of Dosage both releases share; R4's shape is Dosage.R4
+ElementDefinition.example.valueSampledData	the class of SampledData both releases share; R4's shape is SampledData.R4
+ElementDefinition.example.valueRelatedArtifact	the class of RelatedArtifact both releases share; R4's shape is RelatedArtifact.R4
+ElementDefinition.example.valueDosage	the class of Dosage both releases share; R4's shape is Dosage.R4
+Extension.valueSampledData	the class of SampledData both releases share; R4's shape is SampledData.R4
+Extension.valueRelatedArtifact	the class of RelatedArtifact both releases share; R4's shape is RelatedArtifact.R4
+Extension.valueDosage	the class of Dosage both releases share; R4's shape is Dosage.R4

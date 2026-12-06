@@ -1,0 +1,24 @@
+{
+  "deviceDays": [
+    {
+      "date": "2026-06-01",
+      "samples": [
+        {
+          "heartRate": 50,
+          "secondsFromDayStart": 258,
+          "source": "TIMED_24_7"
+        },
+        {
+          "heartRate": 52,
+          "secondsFromDayStart": 259,
+          "source": "TIMED_24_7"
+        },
+        {
+          "heartRate": 61,
+          "secondsFromDayStart": 560,
+          "source": "TIMED_24_7"
+        }
+      ]
+    }
+  ]
+}

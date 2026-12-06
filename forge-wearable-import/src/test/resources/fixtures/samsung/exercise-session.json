@@ -1,0 +1,24 @@
+{
+  "exerciseSession": [
+    {
+      "uid": "sh-ex-001",
+      "startTime": "2024-01-15T06:00:00.000+02:00",
+      "endTime":   "2024-01-15T06:32:30.000+02:00",
+      "zoneOffset": "+02:00",
+      "exerciseType": "running",
+      "activeDurationSeconds": 1830,
+      "totalDurationSeconds":  1950,
+      "distanceMeters": 5200,
+      "energyKcal":     312,
+      "steps":          5420,
+      "meanHeartRateBpm": 152,
+      "minHeartRateBpm":  102,
+      "maxHeartRateBpm":  178,
+      "maxSpeedMetersPerSec": 4.2,
+      "device": {
+        "manufacturer": "Samsung",
+        "model":        "Galaxy Watch6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "polar-user-id": "12345678",
+  "exercises": [
+    {
+      "summary": {
+        "id": "aQlC83",
+        "upload-time": "2026-06-13T18:22:04.000Z",
+        "polar-user": "https://www.polaraccesslink.com/v3/users/12345678",
+        "transaction-id": 179879,
+        "device": "Polar Vantage V3",
+        "device-id": "1111AAAA",
+        "start-time": "2026-06-13T17:00:00.000",
+        "start-time-utc-offset": 180,
+        "duration": "PT10S",
+        "calories": 118,
+        "distance": 1893.0,
+        "heart-rate": { "average": 142, "maximum": 178 },
+        "training-load": 47.5,
+        "sport": "RUNNING",
+        "has-route": true,
+        "detailed-sport-info": "RUNNING",
+        "fat-percentage": 20,
+        "carbohydrate-percentage": 65,
+        "protein-percentage": 15,
+        "running-index": 51
+      },
+      "samples": [
+        { "recording-rate": 1, "sample-type": "0", "data": "120,123,128,134,141,150,159,168,174,178" },
+        { "recording-rate": 1, "sample-type": "3", "data": "34.0,34.2,34.5,35.0,35.4,35.9,36.1,36.0,35.8,35.5" }
+      ]
+    },
+    {
+      "summary": {
+        "id": "bRmD94",
+        "upload-time": "2026-06-13T07:41:12.000Z",
+        "polar-user": "https://www.polaraccesslink.com/v3/users/12345678",
+        "transaction-id": 179880,
+        "device": "Polar Vantage V3",
+        "device-id": "1111AAAA",
+        "start-time": "2026-06-13T06:30:00.000",
+        "start-time-utc-offset": 180,
+        "duration": "PT5S",
+        "calories": 42,
+        "distance": 0.0,
+        "heart-rate": { "average": 96, "maximum": 118 },
+        "training-load": 9.0,
+        "sport": "STRENGTH_TRAINING",
+        "has-route": false,
+        "detailed-sport-info": "FUNCTIONAL_TRAINING",
+        "running-index": 0
+      },
+      "samples": [
+        { "recording-rate": 1, "sample-type": "0", "data": "88,92,101,110,118" }
+      ]
+    }
+  ]
+}

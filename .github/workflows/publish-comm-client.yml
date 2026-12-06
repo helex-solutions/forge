@@ -1,0 +1,321 @@
+name: Publish @helex-solutions/comm-client
+
+# --------------------------------------------------------------------------
+# Publishing strategy for the TypeScript package at comm-client/.
+#
+# Forge is primarily a Java multi-project; comm-client/ is a TS sibling that
+# builds with npm/Vite and publishes to GitHub Packages npm registry. This
+# workflow is intentionally separate from the Java publish workflow so the
+# two ecosystems' release cadences don't interfere.
+#
+# Triggers:
+#   - push to main that touches comm-client/** AND bumps version (decided in
+#     check-version, mirroring forge's Java publish.yml)
+#   - tag push: comm-client-v*
+#   - manual workflow_dispatch, from main or a comm-client-v* tag only (any
+#     other ref fails in check-version before anything is built)
+# --------------------------------------------------------------------------
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'comm-client/**'
+      - '.github/workflows/publish-comm-client.yml'
+    tags:
+      - 'comm-client-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (overrides package.json)'
+        required: false
+        default: ''
+      priority:
+        description: 'Critical build: jump the self-hosted queue via a reserved priority runner and preempt lower-priority runs'
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-comm-client-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------------
+  # Step 0: decide whether to publish at all.
+  #
+  # Tag pushes (comm-client-v*) and workflow_dispatch always publish.
+  # Branch pushes publish only when comm-client/package.json's "version"
+  # field is strictly greater than the latest version on GitHub Packages.
+  # ------------------------------------------------------------------------
+  check-version:
+    name: Check version vs GitHub Packages
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      should_publish: ${{ steps.decide.outputs.should_publish }}
+      version: ${{ steps.decide.outputs.version }}
+    steps:
+      # Anyone with write access can dispatch a workflow on any branch; a release is built from main
+      # or from a release tag.
+      - name: Refuse a manual publish from a ref other than main or a release tag
+        if: >-
+          github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+          && !startsWith(github.ref, 'refs/tags/comm-client-v')
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          echo "::error::Manual publish runs from refs/heads/main or a refs/tags/comm-client-v* tag only, not ${REF}."
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The self-hosted runner has no Node on PATH by default, so this job
+      # (which shells out to `node` for the version read, the dist-tags parse,
+      # and the semver compare) failed with exit 127 on every push from
+      # 2026-05-01 until this step was added — silently blocking every
+      # comm-client publish. setup-node is what put node on PATH only in the
+      # test/publish jobs, never here.
+      - name: Set up Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Read current version from package.json
+        id: current
+        run: |
+          VERSION=$(node -p "require('./comm-client/package.json').version")
+          if [ -z "$VERSION" ]; then
+            echo "::error::No version field in comm-client/package.json"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Current source version: $VERSION"
+
+      - name: Fetch latest published version from GitHub Packages
+        id: published
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # GitHub Packages npm exposes /-/package/<scope>/<name>/dist-tags.
+          # Scope is @helex-solutions (renamed from @helex in #12) — the stale
+          # @helex path always 404'd, which masked the published version as
+          # 0.0.0 and made every run look like a first publish.
+          URL="https://npm.pkg.github.com/-/package/@helex-solutions%2Fcomm-client/dist-tags"
+          HTTP_CODE=$(curl -sS -o /tmp/tags.json -w "%{http_code}" \
+                          -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                          "$URL")
+          case "$HTTP_CODE" in
+            200)
+              LATEST=$(node -e "const t=require('/tmp/tags.json'); console.log(t.latest||'0.0.0')")
+              ;;
+            404)
+              echo "No metadata yet (first publish) — treating previous as 0.0.0"
+              LATEST="0.0.0"
+              ;;
+            *)
+              echo "::error::Unexpected HTTP $HTTP_CODE from GitHub Packages"
+              cat /tmp/tags.json || true
+              exit 1
+              ;;
+          esac
+          echo "version=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "Latest published version: $LATEST"
+
+      - name: Decide whether to publish
+        id: decide
+        env:
+          CURRENT: ${{ steps.current.outputs.version }}
+          PUBLISHED: ${{ steps.published.outputs.version }}
+          DISPATCH_VERSION: ${{ github.event.inputs.version }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          SEMVER='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+          for v in "$CURRENT" "$PUBLISHED" ${DISPATCH_VERSION:+"$DISPATCH_VERSION"}; do
+            if ! [[ "$v" =~ $SEMVER ]]; then
+              echo "::error::Not a semantic version: '$v'"
+              exit 1
+            fi
+          done
+          if [[ "$REF" == refs/tags/comm-client-v* ]] && ! [[ "${REF#refs/tags/comm-client-v}" =~ $SEMVER ]]; then
+            echo "::error::Tag $REF does not carry a semantic version"
+            exit 1
+          fi
+          # Tag pushes and manual dispatch always publish.
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            TARGET="${DISPATCH_VERSION:-$CURRENT}"
+            echo "should_publish=yes" >> "$GITHUB_OUTPUT"
+            echo "version=$TARGET" >> "$GITHUB_OUTPUT"
+            echo "Manual dispatch — will publish version $TARGET"
+            exit 0
+          fi
+          if [[ "$REF" == refs/tags/comm-client-v* ]]; then
+            TAG_VERSION="${REF#refs/tags/comm-client-v}"
+            echo "should_publish=yes" >> "$GITHUB_OUTPUT"
+            echo "version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+            echo "Tag push — will publish version $TAG_VERSION"
+            exit 0
+          fi
+
+          # Plain branch push: publish iff CURRENT > PUBLISHED by semver.
+          DECISION=$(node -e "
+            function key(v){
+              if (v.includes('-')) {
+                const [base, pre] = v.split('-', 2);
+                return [base.split('.').map(Number), 0, pre];
+              }
+              return [v.split('.').map(Number), 1, ''];
+            }
+            const a = key(process.argv[1]);
+            const b = key(process.argv[2]);
+            const cmp = (x,y) => {
+              for (let i=0;i<Math.max(x[0].length,y[0].length);i++){
+                const xi = x[0][i] || 0, yi = y[0][i] || 0;
+                if (xi !== yi) return xi - yi;
+              }
+              if (x[1] !== y[1]) return x[1] - y[1];
+              return x[2].localeCompare(y[2]);
+            };
+            console.log(cmp(a, b) > 0 ? 'yes' : 'no');
+          " "$CURRENT" "$PUBLISHED")
+          echo "should_publish=$DECISION" >> "$GITHUB_OUTPUT"
+          echo "version=$CURRENT" >> "$GITHUB_OUTPUT"
+          if [ "$DECISION" = "yes" ]; then
+            echo "Version $CURRENT > $PUBLISHED → will publish"
+          else
+            echo "Version $CURRENT <= $PUBLISHED → nothing to do"
+          fi
+
+  # ------------------------------------------------------------------------
+  # Step 1: tests + build MUST pass before publishing.
+  # ------------------------------------------------------------------------
+  test:
+    name: Test (gate before publish)
+    needs: check-version
+    if: needs.check-version.outputs.should_publish == 'yes'
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: comm-client
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  # ------------------------------------------------------------------------
+  # Step 2: publish to GitHub Packages npm registry.
+  # ------------------------------------------------------------------------
+  publish:
+    name: Publish to GitHub Packages
+    needs: [check-version, test]
+    if: needs.check-version.outputs.should_publish == 'yes'
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: comm-client
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24 (with GitHub Packages registry)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@helex-solutions'
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Pin version (if dispatch override or tag-derived)
+        env:
+          TARGET: ${{ needs.check-version.outputs.version }}
+        run: |
+          CURRENT=$(node -p "require('./package.json').version")
+          if [ "$CURRENT" != "$TARGET" ]; then
+            npm version "$TARGET" --no-git-tag-version --allow-same-version
+          fi
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+
+  # ------------------------------------------------------------------------
+  # Step 3: shout if anything above broke.
+  #
+  # This workflow failed silently on every push for ~6 weeks (no Node on the
+  # check-version job) and nobody noticed because nothing watches it. Mirror
+  # the alerting on the Java publish.yml so the next silent failure files a
+  # de-duped tracking issue instead of disappearing.
+  # ------------------------------------------------------------------------
+  notify-failure:
+    name: Open tracking issue on failure
+    needs: [check-version, test, publish]
+    if: failure()
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open or reuse a failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          MARKER="comm-client publish workflow failed"
+          existing=$(gh issue list --state open --search "in:title \"$MARKER\"" \
+                       --json number --jq 'length')
+          if [ "${existing:-0}" -gt 0 ]; then
+            echo "An open '$MARKER' issue already exists — not filing a duplicate."
+            exit 0
+          fi
+          gh issue create \
+            --title "$MARKER (run $RUN_ID)" \
+            --body "$(printf '%s\n' \
+              "The @helex-solutions/comm-client publish workflow failed on \`main\`. The npm package may not have reached GitHub Packages." \
+              "" \
+              "**Run:** $RUN_URL" \
+              "" \
+              "Usual suspects:" \
+              "- Missing Node on the self-hosted runner for a job that lacks an actions/setup-node step." \
+              "- A failing test/build in the pre-publish gate." \
+              "- npm auth (NODE_AUTH_TOKEN) or a version that does not exceed the published one." \
+              "" \
+              "Close this issue once a publish run is green again.")"

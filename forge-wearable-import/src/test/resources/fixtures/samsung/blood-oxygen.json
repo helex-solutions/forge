@@ -1,0 +1,14 @@
+{
+  "bloodOxygen": [
+    {
+      "uid": "sh-spo2-001",
+      "startTime": "2024-01-15T22:00:00.000+02:00",
+      "endTime":   "2024-01-15T22:30:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "oxygenSaturationPercent":    97.0,
+      "minOxygenSaturationPercent": 95.0,
+      "maxOxygenSaturationPercent": 99.0,
+      "heartRateBpm": 62
+    }
+  ]
+}

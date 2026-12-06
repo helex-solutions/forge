@@ -1,0 +1,49 @@
+{
+  "bodyFat": [
+    { "time": "2024-01-15T07:30:00.000", "zoneOffset": "+02:00",
+      "percentage": 22.5,
+      "metadata": { "dataOriginPackageName": "com.withings.wiscale2", "recordingMethod": "automatically-recorded" } }
+  ],
+  "height": [
+    { "time": "2024-01-15T07:30:00.000", "zoneOffset": "+02:00",
+      "height": 1.78,
+      "metadata": { "dataOriginPackageName": "com.google.android.apps.fitness", "recordingMethod": "manual-entry" } }
+  ],
+  "bloodGlucose": [
+    { "time": "2024-01-15T07:00:00.000", "zoneOffset": "+02:00",
+      "level": { "value": 5.4, "unit": "mmol/L" },
+      "specimenSource": "capillary-blood",
+      "mealType": "breakfast",
+      "relationToMeal": "fasting" }
+  ],
+  "bodyTemperature": [
+    { "time": "2024-01-15T08:00:00.000", "zoneOffset": "+02:00",
+      "temperature": { "value": 36.7, "unit": "degC" },
+      "measurementLocation": "forehead" }
+  ],
+  "respiratoryRate": [
+    { "time": "2024-01-15T22:00:00.000", "zoneOffset": "+02:00",
+      "rate": 14.0 }
+  ],
+  "restingHeartRate": [
+    { "time": "2024-01-15T07:00:00.000", "zoneOffset": "+02:00",
+      "beatsPerMinute": 62 }
+  ],
+  "basalMetabolicRate": [
+    { "time": "2024-01-15T07:00:00.000", "zoneOffset": "+02:00",
+      "basalMetabolicRate": 1640 }
+  ],
+  "oxygenSaturation": [
+    { "time": "2024-01-15T22:00:00.000", "zoneOffset": "+02:00",
+      "percentage": 97.0 }
+  ],
+  "vo2Max": [
+    { "time": "2024-01-15T08:30:00.000", "zoneOffset": "+02:00",
+      "vo2MillilitersPerMinuteKilogram": 42.6,
+      "measurementMethod": "heart-rate-ratio" }
+  ],
+  "heartRateVariabilityRmssd": [
+    { "time": "2024-01-15T07:00:00.000", "zoneOffset": "+02:00",
+      "heartRateVariabilityMillis": 38.2 }
+  ]
+}

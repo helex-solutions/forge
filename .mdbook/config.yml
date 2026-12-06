@@ -1,0 +1,75 @@
+# mdbook project for https://docs.helex.org/forge
+#
+# Deployed by the docs site's own pipeline, which copies `./gradlew aggregateJavadoc`
+# output to ./javadoc/ and rewrites site.base to /forge/.
+site:
+  title: Forge
+  description: "HelexEMR FHIR model library — datatypes, resources, the JSONB persistence bridge, X-Road clients and the R5 generator."
+  lang: en
+  # Left at / on purpose. The deployment overlay rewrites it to /forge/;
+  # committing the deployed value would break `dev` and any other place this repo is rendered.
+  base: /
+
+source:
+  # No SUMMARY.md: the sidebar is generated from the folder tree, so `docs/`
+  # becomes a section and README.md the home page.
+  format: gitbook
+  # The generated Javadoc tree, published verbatim at /javadoc/.
+  #
+  # `source.assets` is the ONLY way in: it is the one directory mdbook copies
+  # unread into the site (`staging/public/<assets>`), and it is skipped by the
+  # content walk. A `public/` directory at the project root — VitePress's own
+  # convention, and the obvious guess — does NOT work: mdbook renders from a
+  # staging copy, nothing copies the project's `public/` into it, and the only
+  # files that surface are the stray markdown inside it, ingested as pages.
+  # Measured: 1795 HTML files in, 3 `legal/*.md` license notices out.
+  #
+  # Markdown ANYWHERE under the project is read as a page, this tree included,
+  # and `source.exclude` does not stop it — mdbook has no `srcExclude`
+  # passthrough, so VitePress renders the staged copy regardless. JDK javadoc
+  # emits three licence notices as `.md`, and they surfaced as six orphan routes
+  # and three search hits. `aggregateJavadoc` renames them to `.txt` for exactly
+  # this reason; keep that in mind before dropping other generated trees in here.
+  #
+  # `./gradlew aggregateJavadoc` writes to build/docs/javadoc; the deploy script
+  # copies it here. Gitignored — this is build output, never committed, and so
+  # is `api/`, the Markdown index generated over it by `./gradlew javadocIndex`.
+  assets: javadoc
+  exclude:
+    # Gradle's output tree, which holds a second copy of everything above.
+    - build
+    # Agent instructions — written for tooling, not for readers.
+    - AGENTS.md
+    # Release engineering for the npm sibling. Useful in the repo, noise here.
+    - comm-client/PUBLISHING.md
+    # Script usage notes, addressed to whoever is running them from a checkout.
+    - scripts
+
+# "Java API" in the top bar.
+#
+# `target` is load-bearing. The Javadoc tree is a copied asset, not a rendered
+# page, so VitePress has no route for /javadoc/ — and a nav link it considers
+# internal is handed to its SPA router to resolve. The `target` attribute makes
+# the theme emit a plain anchor instead, so the browser performs a real
+# navigation and the static file is served. Verified in the built HTML:
+#   <a class="VPLink link VPNavBarMenuLink" href="/javadoc/" target="_self">
+#
+# The link is base-relative and VitePress prefixes it — building with
+# `--base /forge/` yields href="/forge/javadoc/", so the deployment overlay
+# needs no second edit here.
+nav:
+  # Two doors to the same reference. /api/ is generated Markdown — one page per
+  # package — so class names are in this site's search index and the theme;
+  # /javadoc/ is the full generated tree, which the search index cannot see.
+  # `./gradlew javadocIndex` writes both.
+  - text: API reference
+    link: /api/
+  - text: Javadoc
+    link: /javadoc/
+    target: _self
+
+theme:
+  skin: helex
+
+search:
+  enabled: true

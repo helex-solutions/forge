@@ -1,0 +1,260 @@
+# The codes that differ between two FHIR releases, by the value sets of required bindings: code, the code it maps to (empty for none), how the two stand.
+# Written by forge-gen --codes from the ConceptMaps of one of HL7's cross-version packages. Do not edit.
+http://hl7.org/fhir/ValueSet/assert-response-code-types	http://hl7.org/fhir/ValueSet/assert-response-code-types
+	bad	badRequest	equivalent
+	okay	accepted	wider
+	okay	okay	wider
+	preconditionFailed	preconditionFailed	narrower
+	unprocessable	badGateway	narrower
+	unprocessable	contentTooLarge	narrower
+	unprocessable	expectationFailed	narrower
+	unprocessable	gatewayTimeout	narrower
+	unprocessable	httpVersionNotSupported	narrower
+	unprocessable	internalServerError	narrower
+	unprocessable	lengthRequired	narrower
+	unprocessable	misdirectedRequest	narrower
+	unprocessable	movedPermanently	narrower
+	unprocessable	notAcceptable	narrower
+	unprocessable	notImplemented	narrower
+	unprocessable	paymentRequired	narrower
+	unprocessable	preconditionFailed	narrower
+	unprocessable	proxyAuthenticationRequired	narrower
+	unprocessable	rangeNotSatisfiable	narrower
+	unprocessable	requestTimeout	narrower
+	unprocessable	serviceUnavailable	narrower
+	unprocessable	unauthorized	narrower
+	unprocessable	unprocessableContent	narrower
+	unprocessable	unsupportedMediaType	narrower
+	unprocessable	upgradeRequired	narrower
+	unprocessable	uriTooLong	narrower
+http://hl7.org/fhir/ValueSet/concept-map-equivalence	http://hl7.org/fhir/ValueSet/concept-map-relationship
+	disjoint	not-related-to	equivalent
+	equal	equivalent	narrower
+	inexact	related-to	narrower
+	narrower	source-is-broader-than-target	narrower
+	relatedto	related-to	narrower
+	specializes	source-is-narrower-than-target	wider
+	subsumes	source-is-broader-than-target	wider
+	wider	source-is-narrower-than-target	narrower
+	unmatched		unmatched
+http://hl7.org/fhir/ValueSet/data-types	http://hl7.org/fhir/ValueSet/data-types
+	canonical	canonical	equivalent
+	canonical	code	narrower
+	canonical	id	narrower
+	canonical	integer64	narrower
+	canonical	markdown	narrower
+	canonical	oid	narrower
+	canonical	string	narrower
+	canonical	uri	narrower
+	canonical	url	narrower
+	canonical	uuid	narrower
+	code	CodeableConcept	narrower
+	code	Coding	narrower
+	code	canonical	narrower
+	code	code	equivalent
+	code	id	narrower
+	code	integer64	narrower
+	code	markdown	narrower
+	code	oid	narrower
+	code	string	narrower
+	code	uri	narrower
+	code	url	narrower
+	code	uuid	narrower
+	date	date	equivalent
+	date	dateTime	narrower
+	dateTime	date	narrower
+	dateTime	dateTime	equivalent
+	decimal	decimal	equivalent
+	decimal	integer	narrower
+	decimal	integer64	narrower
+	decimal	positiveInt	narrower
+	decimal	unsignedInt	narrower
+	id	CodeableConcept	narrower
+	id	Coding	narrower
+	id	canonical	narrower
+	id	code	narrower
+	id	id	equivalent
+	id	integer64	narrower
+	id	markdown	narrower
+	id	oid	narrower
+	id	string	narrower
+	id	uri	narrower
+	id	url	narrower
+	id	uuid	narrower
+	integer	decimal	narrower
+	integer	integer	equivalent
+	integer	integer64	narrower
+	integer	positiveInt	narrower
+	integer	unsignedInt	narrower
+	markdown	canonical	narrower
+	markdown	code	narrower
+	markdown	id	narrower
+	markdown	integer64	narrower
+	markdown	markdown	equivalent
+	markdown	oid	narrower
+	markdown	string	narrower
+	markdown	uri	narrower
+	markdown	url	narrower
+	markdown	uuid	narrower
+	oid	CodeableConcept	narrower
+	oid	Coding	narrower
+	oid	canonical	narrower
+	oid	code	narrower
+	oid	id	narrower
+	oid	integer64	narrower
+	oid	markdown	narrower
+	oid	oid	equivalent
+	oid	string	narrower
+	oid	uri	narrower
+	oid	url	narrower
+	oid	uuid	narrower
+	positiveInt	decimal	narrower
+	positiveInt	integer	narrower
+	positiveInt	integer64	narrower
+	positiveInt	positiveInt	equivalent
+	positiveInt	unsignedInt	narrower
+	string	CodeableConcept	narrower
+	string	Coding	narrower
+	string	canonical	narrower
+	string	code	narrower
+	string	id	narrower
+	string	integer64	narrower
+	string	markdown	narrower
+	string	oid	narrower
+	string	string	equivalent
+	string	uri	narrower
+	string	url	narrower
+	string	uuid	narrower
+	unsignedInt	decimal	narrower
+	unsignedInt	integer	narrower
+	unsignedInt	integer64	narrower
+	unsignedInt	positiveInt	narrower
+	unsignedInt	unsignedInt	equivalent
+	uri	CodeableConcept	narrower
+	uri	Coding	narrower
+	uri	canonical	narrower
+	uri	code	narrower
+	uri	id	narrower
+	uri	integer64	narrower
+	uri	markdown	narrower
+	uri	oid	narrower
+	uri	string	narrower
+	uri	uri	equivalent
+	uri	url	narrower
+	uri	uuid	narrower
+	url	canonical	narrower
+	url	code	narrower
+	url	string	narrower
+	url	uri	narrower
+	url	url	equivalent
+	MoneyQuantity		unmatched
+	Population		unmatched
+	ProdCharacteristic		unmatched
+	SimpleQuantity		unmatched
+	SubstanceAmount		unmatched
+http://hl7.org/fhir/ValueSet/device-nametype	http://hl7.org/fhir/ValueSet/device-nametype
+	manufacturer-name	registered-name	narrower
+	model-name	registered-name	narrower
+	other	registered-name	narrower
+	udi-label-name	registered-name	narrower
+http://hl7.org/fhir/ValueSet/encounter-status	http://hl7.org/fhir/ValueSet/encounter-status
+	arrived	planned	narrower
+	finished	completed	narrower
+	finished	discharged	narrower
+	onleave	on-hold	equivalent
+	triaged	in-progress	narrower
+http://hl7.org/fhir/ValueSet/endpoint-payload-type	http://hl7.org/fhir/ValueSet/endpoint-payload-type
+	urn:ihe:pat:apsr:all:2010		unmatched
+	urn:ihe:pat:apsr:cancer:all:2010		unmatched
+	urn:ihe:pat:apsr:cancer:breast:2010		unmatched
+	urn:ihe:pat:apsr:cancer:cervix:2010		unmatched
+	urn:ihe:pat:apsr:cancer:colon:2010		unmatched
+	urn:ihe:pat:apsr:cancer:endometrium:2010		unmatched
+	urn:ihe:pat:apsr:cancer:esophagus: 2010		unmatched
+	urn:ihe:pat:apsr:cancer:kidney:2010		unmatched
+	urn:ihe:pat:apsr:cancer:larynx:2010		unmatched
+	urn:ihe:pat:apsr:cancer:lip_oral_cavity:2010		unmatched
+	urn:ihe:pat:apsr:cancer:liver:2010		unmatched
+	urn:ihe:pat:apsr:cancer:lung:2010		unmatched
+	urn:ihe:pat:apsr:cancer:ovary:2010		unmatched
+	urn:ihe:pat:apsr:cancer:pancreas: 2010		unmatched
+	urn:ihe:pat:apsr:cancer:pharynx:2010		unmatched
+	urn:ihe:pat:apsr:cancer:prostate:2010		unmatched
+	urn:ihe:pat:apsr:cancer:salivary_gland:2010		unmatched
+	urn:ihe:pat:apsr:cancer:skin:2010		unmatched
+	urn:ihe:pat:apsr:cancer:stomach: 2010		unmatched
+	urn:ihe:pat:apsr:cancer:testis:2010		unmatched
+	urn:ihe:pat:apsr:cancer:thyroid:2010		unmatched
+	urn:ihe:pat:apsr:cancer:urinary_bladder:2010		unmatched
+	urn:ihe:pcc:handp:2008		unmatched
+	urn:ihe:pcc:ic:2009		unmatched
+	urn:ihe:pcc:irc:2008		unmatched
+	urn:hl7-org:sdwg:ccda-nonXMLBody:1.1	urn:hl7-org:sdwg:ccda-nonXMLBody:1.1	narrower
+	urn:hl7-org:sdwg:ccda-structuredBody:1.1	urn:hl7-org:sdwg:ccda-structuredBody:1.1	narrower
+http://hl7.org/fhir/ValueSet/item-type	http://hl7.org/fhir/ValueSet/item-type
+	choice	coding	narrower
+	open-choice	coding	narrower
+http://hl7.org/fhir/ValueSet/medication-statement-status	http://hl7.org/fhir/ValueSet/medication-statement-status
+	active	draft	narrower
+	completed	recorded	narrower
+	intended	draft	narrower
+	not-taken	recorded	narrower
+	on-hold	draft	narrower
+	stopped	recorded	narrower
+	unknown	draft	narrower
+http://hl7.org/fhir/ValueSet/resource-types	http://hl7.org/fhir/ValueSet/resource-types
+	Device	Device	equivalent
+	Device	DeviceAssociation	narrower
+	Device	DeviceAssociation	wider
+	DeviceUseStatement	DeviceUsage	equivalent
+	Media	DocumentReference	narrower
+	Media	DocumentReference	wider
+	MedicinalProduct	MedicinalProductDefinition	equivalent
+	RequestGroup	RequestOrchestration	equivalent
+	SubstanceSpecification	SubstanceDefinition	equivalent
+	CatalogEntry		unmatched
+	CatalogEntry	Basic	related
+	DocumentManifest		unmatched
+	DocumentManifest	Basic	related
+	DomainResource		unmatched
+	EffectEvidenceSynthesis		unmatched
+	EffectEvidenceSynthesis	Basic	related
+	MedicinalProductAuthorization		unmatched
+	MedicinalProductAuthorization	Basic	related
+	MedicinalProductContraindication		unmatched
+	MedicinalProductContraindication	Basic	related
+	MedicinalProductIndication		unmatched
+	MedicinalProductIndication	Basic	related
+	MedicinalProductIngredient		unmatched
+	MedicinalProductIngredient	Basic	related
+	MedicinalProductInteraction		unmatched
+	MedicinalProductInteraction	Basic	related
+	MedicinalProductManufactured		unmatched
+	MedicinalProductManufactured	Basic	related
+	MedicinalProductPackaged		unmatched
+	MedicinalProductPackaged	Basic	related
+	MedicinalProductPharmaceutical		unmatched
+	MedicinalProductPharmaceutical	Basic	related
+	MedicinalProductUndesirableEffect		unmatched
+	MedicinalProductUndesirableEffect	Basic	related
+	ResearchDefinition		unmatched
+	ResearchDefinition	Basic	related
+	ResearchElementDefinition		unmatched
+	ResearchElementDefinition	Basic	related
+	Resource		unmatched
+	RiskEvidenceSynthesis		unmatched
+	RiskEvidenceSynthesis	Basic	related
+	SubstanceNucleicAcid		unmatched
+	SubstanceNucleicAcid	Basic	related
+	SubstancePolymer		unmatched
+	SubstancePolymer	Basic	related
+	SubstanceProtein		unmatched
+	SubstanceProtein	Basic	related
+	SubstanceReferenceInformation		unmatched
+	SubstanceReferenceInformation	Basic	related
+	SubstanceSourceMaterial		unmatched
+	SubstanceSourceMaterial	Basic	related
+	DocumentReference	DocumentReference	wider
+	Population	Basic	related
+	ProdCharacteristic	Basic	related
+	SubstanceAmount	Basic	related

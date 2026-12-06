@@ -1,0 +1,23 @@
+{
+  "resourceType": "Group",
+  "id": "example-patientlist",
+  "type": "person",
+  "membership": "enumerated",
+  "characteristic": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://example.org",
+            "code": "attributed-to"
+          }
+        ],
+        "text": "Patients primarily attributed to"
+      },
+      "valueReference": {
+        "reference": "Practitioner/123"
+      },
+      "exclude": false
+    }
+  ]
+}

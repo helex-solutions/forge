@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "forge-gen (local R5 bundle)",
+            "request": "launch",
+            "mainClass": "org.helex.forge.gen.ForgeGenerator",
+            "projectName": "forge-gen",
+            "args": [
+                "--input",
+                "${workspaceFolder}/.scratch/fhir-r5-definitions.json.zip",
+                "--version",
+                "R5",
+                "--output",
+                "${workspaceFolder}/forge-core/src/main/java"
+            ],
+            "console": "internalConsole"
+        },
+        {
+            "type": "java",
+            "name": "forge-gen (help)",
+            "request": "launch",
+            "mainClass": "org.helex.forge.gen.ForgeGenerator",
+            "projectName": "forge-gen",
+            "args": [
+                "--help"
+            ],
+            "console": "internalConsole"
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "forge: build",
+            "type": "shell",
+            "command": "./gradlew build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gradle"
+            ]
+        },
+        {
+            "label": "forge: spotlessApply",
+            "type": "shell",
+            "command": "./gradlew spotlessApply",
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: spotlessCheck",
+            "type": "shell",
+            "command": "./gradlew spotlessCheck",
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: test",
+            "type": "shell",
+            "command": "./gradlew test",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: publishToMavenLocal",
+            "type": "shell",
+            "command": "./gradlew publishToMavenLocal",
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: verify.sh",
+            "type": "shell",
+            "command": "./scripts/verify.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: verify.sh (with format)",
+            "type": "shell",
+            "command": "./scripts/verify.sh --apply-formatting",
+            "problemMatcher": []
+        },
+        {
+            "label": "forge: fetch-fhir-spec.sh (R5)",
+            "type": "shell",
+            "command": "./scripts/fetch-fhir-spec.sh --version R5",
+            "problemMatcher": []
+        }
+    ]
+}

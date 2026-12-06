@@ -1,0 +1,22 @@
+{
+  "bodyComposition": [
+    {
+      "uid": "sh-bc-001",
+      "startTime": "2024-01-15T07:30:00.000+02:00",
+      "endTime":   "2024-01-15T07:30:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "weight": 78.5,
+      "bodyFatPercent": 22.5,
+      "skeletalMuscleMass": 31.7,
+      "bodyWaterPercent": 56.2,
+      "bodyMassIndex": 24.2,
+      "basalMetabolicRate": 1640,
+      "fatMass": 17.66,
+      "fatFreeMass": 60.84,
+      "device": {
+        "manufacturer": "Samsung",
+        "model":        "Body Scale"
+      }
+    }
+  ]
+}

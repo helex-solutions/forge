@@ -1,0 +1,54 @@
+{
+  "sleep": [
+    {
+      "dateOfSleep": "2024-01-15",
+      "duration": 28800000,
+      "efficiency": 92,
+      "endTime": "2024-01-15T07:00:00.000",
+      "infoCode": 0,
+      "isMainSleep": true,
+      "levels": {
+        "data": [
+          { "dateTime": "2024-01-14T23:00:00.000", "level": "wake",  "seconds": 60 },
+          { "dateTime": "2024-01-14T23:01:00.000", "level": "light", "seconds": 1800 },
+          { "dateTime": "2024-01-14T23:31:00.000", "level": "deep",  "seconds": 1500 },
+          { "dateTime": "2024-01-14T23:56:00.000", "level": "rem",   "seconds": 900  }
+        ],
+        "summary": {
+          "deep":  { "count": 4,  "minutes": 90,  "thirtyDayAvgMinutes": 80 },
+          "light": { "count": 30, "minutes": 240, "thirtyDayAvgMinutes": 230 },
+          "rem":   { "count": 6,  "minutes": 100, "thirtyDayAvgMinutes": 95 },
+          "wake":  { "count": 12, "minutes": 38,  "thirtyDayAvgMinutes": 40 }
+        }
+      },
+      "logId": 12345678,
+      "minutesAfterWakeup": 0,
+      "minutesAsleep": 442,
+      "minutesAwake": 38,
+      "startTime": "2024-01-14T23:00:00.000",
+      "timeInBed": 480,
+      "type": "stages"
+    },
+    {
+      "dateOfSleep": "2024-01-15",
+      "duration": 1800000,
+      "efficiency": 80,
+      "endTime": "2024-01-15T13:30:00.000",
+      "isMainSleep": false,
+      "levels": {
+        "data": [
+          { "dateTime": "2024-01-15T13:00:00.000", "level": "asleep",  "seconds": 1500 },
+          { "dateTime": "2024-01-15T13:25:00.000", "level": "restless", "seconds": 300 }
+        ],
+        "summary": { "asleep": { "count": 1, "minutes": 25 }, "awake": { "count": 0, "minutes": 0 }, "restless": { "count": 1, "minutes": 5 } }
+      },
+      "logId": 12345679,
+      "minutesAfterWakeup": 0,
+      "minutesAsleep": 25,
+      "minutesAwake": 5,
+      "startTime": "2024-01-15T13:00:00.000",
+      "timeInBed": 30,
+      "type": "classic"
+    }
+  ]
+}

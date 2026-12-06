@@ -1,0 +1,21 @@
+[
+  {
+    "battery": "Empty",
+    "batteryLevel": 0,
+    "deviceVersion": "Aria",
+    "id": "39",
+    "lastSyncTime": "2018-12-21T13:28:39.000",
+    "mac": "FA77AC2E2333",
+    "type": "SCALE"
+  },
+  {
+    "battery": "Medium",
+    "batteryLevel": 85,
+    "deviceVersion": "Charge 6",
+    "features": ["GPS", "HEART_RATE", "OXYGEN_SATURATION"],
+    "id": "1577183674",
+    "lastSyncTime": "2024-01-15T13:00:00.000",
+    "mac": "AA:BB:CC:DD:EE:FF",
+    "type": "TRACKER"
+  }
+]

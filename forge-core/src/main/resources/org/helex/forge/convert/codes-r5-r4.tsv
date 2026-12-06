@@ -1,0 +1,756 @@
+# The codes that differ between two FHIR releases, by the value sets of required bindings: code, the code it maps to (empty for none), how the two stand.
+# Written by forge-gen --codes from the ConceptMaps of one of HL7's cross-version packages. Do not edit.
+http://hl7.org/fhir/ValueSet/FHIR-version	http://hl7.org/fhir/ValueSet/FHIR-version
+	0.0		unmatched
+	0.4		unmatched
+	0.5		unmatched
+	1.0		unmatched
+	1.1		unmatched
+	1.4		unmatched
+	1.6		unmatched
+	1.8		unmatched
+	3.0		unmatched
+	3.0.2		unmatched
+	3.3		unmatched
+	3.5		unmatched
+	4.0		unmatched
+	4.1		unmatched
+	4.1.0		unmatched
+	4.2		unmatched
+	4.2.0		unmatched
+	4.3		unmatched
+	4.3.0		unmatched
+	4.3.0-cibuild		unmatched
+	4.3.0-snapshot1		unmatched
+	4.4		unmatched
+	4.4.0		unmatched
+	4.5		unmatched
+	4.5.0		unmatched
+	4.6		unmatched
+	4.6.0		unmatched
+	5.0		unmatched
+	5.0.0		unmatched
+	5.0.0-ballot		unmatched
+	5.0.0-cibuild		unmatched
+	5.0.0-draft-final		unmatched
+	5.0.0-snapshot1		unmatched
+	5.0.0-snapshot2		unmatched
+	5.0.0-snapshot3		unmatched
+http://hl7.org/fhir/ValueSet/action-participant-type	http://hl7.org/fhir/ValueSet/action-participant-type
+	relatedperson	related-person	equivalent
+	careteam		unmatched
+	group		unmatched
+	healthcareservice		unmatched
+	location		unmatched
+	organization		unmatched
+	practitionerrole		unmatched
+http://hl7.org/fhir/ValueSet/appointmentresponse-status	http://hl7.org/fhir/ValueSet/participationstatus
+	entered-in-error		unmatched
+http://hl7.org/fhir/ValueSet/assert-operator-codes	http://hl7.org/fhir/ValueSet/assert-operator-codes
+	manualEval		unmatched
+http://hl7.org/fhir/ValueSet/assert-response-code-types	http://hl7.org/fhir/ValueSet/assert-response-code-types
+	accepted	okay	wider
+	badGateway	unprocessable	narrower
+	badRequest	bad	equivalent
+	contentTooLarge	unprocessable	narrower
+	expectationFailed	unprocessable	narrower
+	gatewayTimeout	unprocessable	narrower
+	httpVersionNotSupported	unprocessable	narrower
+	internalServerError	unprocessable	narrower
+	lengthRequired	unprocessable	narrower
+	misdirectedRequest	unprocessable	narrower
+	movedPermanently	unprocessable	narrower
+	notAcceptable	unprocessable	narrower
+	notImplemented	unprocessable	narrower
+	okay	okay	wider
+	paymentRequired	unprocessable	narrower
+	preconditionFailed	preconditionFailed	narrower
+	preconditionFailed	unprocessable	narrower
+	proxyAuthenticationRequired	unprocessable	narrower
+	rangeNotSatisfiable	unprocessable	narrower
+	requestTimeout	unprocessable	narrower
+	serviceUnavailable	unprocessable	narrower
+	unauthorized	unprocessable	narrower
+	unprocessableContent	unprocessable	narrower
+	unsupportedMediaType	unprocessable	narrower
+	upgradeRequired	unprocessable	narrower
+	uriTooLong	unprocessable	narrower
+	continue		unmatched
+	found		unmatched
+	multipleChoices		unmatched
+	nonAuthoritativeInformation		unmatched
+	partialContent		unmatched
+	permanentRedirect		unmatched
+	resetContent		unmatched
+	seeOther		unmatched
+	switchingProtocols		unmatched
+	temporaryRedirect		unmatched
+	useProxy		unmatched
+http://hl7.org/fhir/ValueSet/bundle-type	http://hl7.org/fhir/ValueSet/bundle-type
+	subscription-notification		unmatched
+http://hl7.org/fhir/ValueSet/care-plan-intent	http://hl7.org/fhir/ValueSet/care-plan-intent
+	directive		unmatched
+http://hl7.org/fhir/ValueSet/code-search-support	http://hl7.org/fhir/ValueSet/code-search-support
+	in-compose	explicit	equivalent
+	in-compose-or-expansion	all	equivalent
+	in-expansion		unmatched
+http://hl7.org/fhir/ValueSet/compartment-type	http://hl7.org/fhir/ValueSet/compartment-type
+	EpisodeOfCare		unmatched
+http://hl7.org/fhir/ValueSet/composition-status	http://hl7.org/fhir/ValueSet/composition-status
+	appended		unmatched
+	cancelled		unmatched
+	corrected		unmatched
+	deprecated		unmatched
+	partial		unmatched
+	registered		unmatched
+	unknown		unmatched
+http://hl7.org/fhir/ValueSet/consent-state-codes	http://hl7.org/fhir/ValueSet/consent-state-codes
+	not-done	rejected	wider
+	unknown	proposed	wider
+http://hl7.org/fhir/ValueSet/data-types	http://hl7.org/fhir/ValueSet/data-types
+	CodeableReference	CodeableConcept	wider
+	CodeableReference	Reference	wider
+	canonical	canonical	equivalent
+	canonical	code	wider
+	canonical	id	wider
+	canonical	markdown	wider
+	canonical	oid	wider
+	canonical	string	wider
+	canonical	uri	wider
+	canonical	url	wider
+	canonical	uuid	wider
+	code	CodeableConcept	wider
+	code	Coding	wider
+	code	canonical	wider
+	code	code	equivalent
+	code	id	wider
+	code	markdown	wider
+	code	oid	wider
+	code	string	wider
+	code	uri	wider
+	code	url	wider
+	code	uuid	wider
+	date	date	equivalent
+	date	dateTime	wider
+	dateTime	date	wider
+	dateTime	dateTime	equivalent
+	decimal	decimal	equivalent
+	decimal	integer	wider
+	decimal	positiveInt	wider
+	decimal	unsignedInt	wider
+	id	CodeableConcept	wider
+	id	Coding	wider
+	id	canonical	wider
+	id	code	wider
+	id	id	equivalent
+	id	markdown	wider
+	id	oid	wider
+	id	string	wider
+	id	uri	wider
+	id	url	wider
+	id	uuid	wider
+	integer	decimal	wider
+	integer	integer	equivalent
+	integer	positiveInt	wider
+	integer	unsignedInt	wider
+	integer64	canonical	wider
+	integer64	code	wider
+	integer64	id	wider
+	integer64	integer	wider
+	integer64	markdown	wider
+	integer64	oid	wider
+	integer64	positiveInt	wider
+	integer64	string	wider
+	integer64	unsignedInt	wider
+	integer64	uri	wider
+	integer64	url	wider
+	integer64	uuid	wider
+	markdown	canonical	wider
+	markdown	code	wider
+	markdown	id	wider
+	markdown	markdown	equivalent
+	markdown	oid	wider
+	markdown	string	wider
+	markdown	uri	wider
+	markdown	url	wider
+	markdown	uuid	wider
+	oid	CodeableConcept	wider
+	oid	Coding	wider
+	oid	canonical	wider
+	oid	code	wider
+	oid	id	wider
+	oid	markdown	wider
+	oid	oid	equivalent
+	oid	string	wider
+	oid	uri	wider
+	oid	url	wider
+	oid	uuid	wider
+	positiveInt	decimal	wider
+	positiveInt	integer	wider
+	positiveInt	positiveInt	equivalent
+	positiveInt	unsignedInt	wider
+	string	CodeableConcept	wider
+	string	Coding	wider
+	string	canonical	wider
+	string	code	wider
+	string	id	wider
+	string	markdown	wider
+	string	oid	wider
+	string	string	equivalent
+	string	uri	wider
+	string	url	wider
+	string	uuid	wider
+	unsignedInt	decimal	wider
+	unsignedInt	integer	wider
+	unsignedInt	positiveInt	wider
+	unsignedInt	unsignedInt	equivalent
+	uri	CodeableConcept	wider
+	uri	Coding	wider
+	uri	canonical	wider
+	uri	code	wider
+	uri	id	wider
+	uri	markdown	wider
+	uri	oid	wider
+	uri	string	wider
+	uri	uri	equivalent
+	uri	url	wider
+	uri	uuid	wider
+	url	canonical	wider
+	url	code	wider
+	url	string	wider
+	url	uri	wider
+	url	url	equivalent
+	Account		unmatched
+	ActivityDefinition		unmatched
+	ActorDefinition		unmatched
+	AdministrableProductDefinition		unmatched
+	AdverseEvent		unmatched
+	AllergyIntolerance		unmatched
+	Appointment		unmatched
+	AppointmentResponse		unmatched
+	ArtifactAssessment		unmatched
+	AuditEvent		unmatched
+	Availability		unmatched
+	BackboneType		unmatched
+	Base		unmatched
+	Basic		unmatched
+	Binary		unmatched
+	BiologicallyDerivedProduct		unmatched
+	BiologicallyDerivedProductDispense		unmatched
+	BodyStructure		unmatched
+	Bundle		unmatched
+	CanonicalResource		unmatched
+	CapabilityStatement		unmatched
+	CarePlan		unmatched
+	CareTeam		unmatched
+	ChargeItem		unmatched
+	ChargeItemDefinition		unmatched
+	Citation		unmatched
+	Claim		unmatched
+	ClaimResponse		unmatched
+	ClinicalImpression		unmatched
+	ClinicalUseDefinition		unmatched
+	CodeSystem		unmatched
+	Communication		unmatched
+	CommunicationRequest		unmatched
+	CompartmentDefinition		unmatched
+	Composition		unmatched
+	ConceptMap		unmatched
+	Condition		unmatched
+	ConditionDefinition		unmatched
+	Consent		unmatched
+	Contract		unmatched
+	Coverage		unmatched
+	CoverageEligibilityRequest		unmatched
+	CoverageEligibilityResponse		unmatched
+	DataType		unmatched
+	DetectedIssue		unmatched
+	Device		unmatched
+	DeviceAssociation		unmatched
+	DeviceDefinition		unmatched
+	DeviceDispense		unmatched
+	DeviceMetric		unmatched
+	DeviceRequest		unmatched
+	DeviceUsage		unmatched
+	DiagnosticReport		unmatched
+	DocumentReference		unmatched
+	DomainResource		unmatched
+	Encounter		unmatched
+	EncounterHistory		unmatched
+	Endpoint		unmatched
+	EnrollmentRequest		unmatched
+	EnrollmentResponse		unmatched
+	EpisodeOfCare		unmatched
+	EventDefinition		unmatched
+	Evidence		unmatched
+	EvidenceReport		unmatched
+	EvidenceVariable		unmatched
+	ExampleScenario		unmatched
+	ExplanationOfBenefit		unmatched
+	ExtendedContactDetail		unmatched
+	FamilyMemberHistory		unmatched
+	Flag		unmatched
+	FormularyItem		unmatched
+	GenomicStudy		unmatched
+	Goal		unmatched
+	GraphDefinition		unmatched
+	Group		unmatched
+	GuidanceResponse		unmatched
+	HealthcareService		unmatched
+	ImagingSelection		unmatched
+	ImagingStudy		unmatched
+	Immunization		unmatched
+	ImmunizationEvaluation		unmatched
+	ImmunizationRecommendation		unmatched
+	ImplementationGuide		unmatched
+	Ingredient		unmatched
+	InsurancePlan		unmatched
+	InventoryItem		unmatched
+	InventoryReport		unmatched
+	Invoice		unmatched
+	Library		unmatched
+	Linkage		unmatched
+	List		unmatched
+	Location		unmatched
+	ManufacturedItemDefinition		unmatched
+	Measure		unmatched
+	MeasureReport		unmatched
+	Medication		unmatched
+	MedicationAdministration		unmatched
+	MedicationDispense		unmatched
+	MedicationKnowledge		unmatched
+	MedicationRequest		unmatched
+	MedicationStatement		unmatched
+	MedicinalProductDefinition		unmatched
+	MessageDefinition		unmatched
+	MessageHeader		unmatched
+	MetadataResource		unmatched
+	MolecularSequence		unmatched
+	MonetaryComponent		unmatched
+	NamingSystem		unmatched
+	NutritionIntake		unmatched
+	NutritionOrder		unmatched
+	NutritionProduct		unmatched
+	Observation		unmatched
+	ObservationDefinition		unmatched
+	OperationDefinition		unmatched
+	OperationOutcome		unmatched
+	Organization		unmatched
+	OrganizationAffiliation		unmatched
+	PackagedProductDefinition		unmatched
+	Parameters		unmatched
+	Patient		unmatched
+	PaymentNotice		unmatched
+	PaymentReconciliation		unmatched
+	Permission		unmatched
+	Person		unmatched
+	PlanDefinition		unmatched
+	Practitioner		unmatched
+	PractitionerRole		unmatched
+	PrimitiveType		unmatched
+	Procedure		unmatched
+	Provenance		unmatched
+	Questionnaire		unmatched
+	QuestionnaireResponse		unmatched
+	RatioRange		unmatched
+	RegulatedAuthorization		unmatched
+	RelatedPerson		unmatched
+	RequestOrchestration		unmatched
+	Requirements		unmatched
+	ResearchStudy		unmatched
+	ResearchSubject		unmatched
+	Resource		unmatched
+	RiskAssessment		unmatched
+	Schedule		unmatched
+	SearchParameter		unmatched
+	ServiceRequest		unmatched
+	Slot		unmatched
+	Specimen		unmatched
+	SpecimenDefinition		unmatched
+	StructureDefinition		unmatched
+	StructureMap		unmatched
+	Subscription		unmatched
+	SubscriptionStatus		unmatched
+	SubscriptionTopic		unmatched
+	Substance		unmatched
+	SubstanceDefinition		unmatched
+	SubstanceNucleicAcid		unmatched
+	SubstancePolymer		unmatched
+	SubstanceProtein		unmatched
+	SubstanceReferenceInformation		unmatched
+	SubstanceSourceMaterial		unmatched
+	SupplyDelivery		unmatched
+	SupplyRequest		unmatched
+	Task		unmatched
+	TerminologyCapabilities		unmatched
+	TestPlan		unmatched
+	TestReport		unmatched
+	TestScript		unmatched
+	Transport		unmatched
+	ValueSet		unmatched
+	VerificationResult		unmatched
+	VirtualServiceDetail		unmatched
+	VisionPrescription		unmatched
+http://hl7.org/fhir/ValueSet/detectedissue-status	http://hl7.org/fhir/ValueSet/observation-status
+	mitigated		unmatched
+http://hl7.org/fhir/ValueSet/deviceusage-status	http://hl7.org/fhir/ValueSet/device-statement-status
+	not-done		unmatched
+http://hl7.org/fhir/ValueSet/discriminator-type	http://hl7.org/fhir/ValueSet/discriminator-type
+	position		unmatched
+http://hl7.org/fhir/ValueSet/document-relationship-type	http://hl7.org/fhir/ValueSet/document-relationship-type
+	incorporates		unmatched
+	summarizes		unmatched
+http://hl7.org/fhir/ValueSet/encounter-status	http://hl7.org/fhir/ValueSet/encounter-status
+	completed	finished	related
+	discharged	finished	related
+	in-progress	in-progress	equivalent
+	in-progress	triaged	narrower
+	on-hold	onleave	equivalent
+	planned	arrived	narrower
+	planned	planned	equivalent
+	discontinued		unmatched
+http://hl7.org/fhir/ValueSet/endpoint-payload-type	http://hl7.org/fhir/ValueSet/endpoint-payload-type
+	urn:hl7-org:sdwg:ccda-nonXMLBody:2.1		unmatched
+	urn:hl7-org:sdwg:ccda-structuredBody:2.1		unmatched
+	urn:ihe.palm:apsr:2016		unmatched
+	urn:ihe:card:CPN:2017		unmatched
+	urn:ihe:iti:appc:2016:consent		unmatched
+	urn:ihe:iti:xds:2017:mimeTypeSufficient		unmatched
+	urn:ihe:pcc:360x:hl7:OMG:O19:2017		unmatched
+	urn:ihe:pcc:360x:hl7:OSU:O51:2017		unmatched
+	urn:ihe:pcc:360x:hl7:SIU:S12:2017		unmatched
+	urn:ihe:pcc:360x:hl7:SIU:S13:2017		unmatched
+	urn:ihe:pcc:360x:hl7:SIU:S15:2017		unmatched
+	urn:ihe:pcc:360x:hl7:SIU:S26:2017		unmatched
+	urn:ihe:pcc:ic:2008		unmatched
+	urn:ihe:pcc:ips:2020		unmatched
+	urn:ihe:pcc:pcs-cr:2018		unmatched
+	urn:ihe:pcc:pcs-cs:2018		unmatched
+	urn:ihe:pcc:ript:2017		unmatched
+	urn:ihe:pharm:cma:2017		unmatched
+	urn:ihe:pharm:mtp:2015		unmatched
+	urn:ihe:qrph:BFDR-Birth:2014		unmatched
+	urn:ihe:qrph:BFDR-FDeath:2014		unmatched
+	urn:ihe:qrph:HPoCUS:2014		unmatched
+	urn:ihe:qrph:HPoCUV:2014		unmatched
+	urn:ihe:qrph:LDS-VR:2013		unmatched
+	urn:ihe:qrph:NHS-CatIII-UV:2015		unmatched
+	urn:ihe:qrph:NHS-Catl-UV:2015		unmatched
+	urn:ihe:qrph:bfdr:2011		unmatched
+	urn:ihe:qrph:crd:2008		unmatched
+	urn:ihe:qrph:crpc:2012		unmatched
+	urn:ihe:qrph:dsc:2008		unmatched
+	urn:ihe:qrph:ehcp:2010		unmatched
+	urn:ihe:qrph:ehdi:2014		unmatched
+	urn:ihe:qrph:ehdiwd:2013		unmatched
+	urn:ihe:qrph:fp:2014		unmatched
+	urn:ihe:qrph:fp:2017		unmatched
+	urn:ihe:qrph:hbs:2009		unmatched
+	urn:ihe:qrph:hw:2013		unmatched
+	urn:ihe:qrph:mch:2009		unmatched
+	urn:ihe:qrph:ms-vrdr:2013		unmatched
+	urn:ihe:qrph:prph:2009		unmatched
+	urn:ihe:qrph:prq:2019		unmatched
+	urn:ihe:qrph:qmd-eh:2010		unmatched
+	urn:ihe:qrph:qme-eh:2010		unmatched
+	urn:ihe:qrph:vrdr:2013		unmatched
+	urn:hl7-org:sdwg:ccda-nonXMLBody:1.1	urn:hl7-org:sdwg:ccda-nonXMLBody:1.1	wider
+	urn:hl7-org:sdwg:ccda-structuredBody:1.1	urn:hl7-org:sdwg:ccda-structuredBody:1.1	wider
+	urn:hl7-org:sdwg:ccda-nonXMLBody:2.2		unmatched
+	urn:hl7-org:sdwg:ccda-structuredBody:2.2		unmatched
+	urn:hl7-org:sdwg:pacp-nonXMLBody:1.0		unmatched
+	urn:hl7-org:sdwg:pacp-nonXMLBody:1.1		unmatched
+	urn:hl7-org:sdwg:pacp-nonXMLBody:1.2		unmatched
+	urn:hl7-org:sdwg:pacp-nonXMLBody:1.3		unmatched
+	urn:hl7-org:sdwg:pacp-structuredBody:1.0		unmatched
+	urn:hl7-org:sdwg:pacp-structuredBody:1.1		unmatched
+	urn:hl7-org:sdwg:pacp-structuredBody:1.2		unmatched
+	urn:hl7-org:sdwg:pacp-structuredBody:1.3		unmatched
+http://hl7.org/fhir/ValueSet/event-timing	http://hl7.org/fhir/ValueSet/event-timing
+	IMD		unmatched
+http://hl7.org/fhir/ValueSet/filter-operator	http://hl7.org/fhir/ValueSet/filter-operator
+	child-of		unmatched
+	descendent-leaf		unmatched
+http://hl7.org/fhir/ValueSet/group-type	http://hl7.org/fhir/ValueSet/group-type
+	careteam		unmatched
+	healthcareservice		unmatched
+	location		unmatched
+	organization		unmatched
+	relatedperson		unmatched
+	specimen		unmatched
+http://hl7.org/fhir/ValueSet/issue-severity	http://hl7.org/fhir/ValueSet/issue-severity
+	success		unmatched
+http://hl7.org/fhir/ValueSet/issue-type	http://hl7.org/fhir/ValueSet/issue-type
+	limited-filter		unmatched
+	success		unmatched
+http://hl7.org/fhir/ValueSet/languages	http://hl7.org/fhir/ValueSet/languages
+	bg		unmatched
+	bg-BG		unmatched
+	bs		unmatched
+	bs-BA		unmatched
+	cs-CZ		unmatched
+	da-DK		unmatched
+	el-GR		unmatched
+	et		unmatched
+	et-EE		unmatched
+	fi-FI		unmatched
+	fr-CA		unmatched
+	hr-HR		unmatched
+	is		unmatched
+	is-IS		unmatched
+	lt		unmatched
+	lt-LT		unmatched
+	lv		unmatched
+	lv-LV		unmatched
+	pl-PL		unmatched
+	pt-PT		unmatched
+	ro		unmatched
+	ro-RO		unmatched
+	sk		unmatched
+	sk-SK		unmatched
+	sl		unmatched
+	sl-SI		unmatched
+http://hl7.org/fhir/ValueSet/namingsystem-identifier-type	http://hl7.org/fhir/ValueSet/namingsystem-identifier-type
+	iri-stem		unmatched
+	v2csmnemonic		unmatched
+http://hl7.org/fhir/ValueSet/observation-interpretation	http://hl7.org/fhir/ValueSet/observation-interpretation
+	AC		unmatched
+	Carrier		unmatched
+	H>		unmatched
+	HM		unmatched
+	L<		unmatched
+	MS		unmatched
+	OBX		unmatched
+	ObservationInterpretationDetection		unmatched
+	ObservationInterpretationExpectation		unmatched
+	QCF		unmatched
+	ReactivityObservationInterpretation		unmatched
+	TOX		unmatched
+	VS		unmatched
+	_GeneticObservationInterpretation		unmatched
+	_ObservationInterpretationChange		unmatched
+	_ObservationInterpretationExceptions		unmatched
+	_ObservationInterpretationNormality		unmatched
+	_ObservationInterpretationSusceptibility		unmatched
+http://hl7.org/fhir/ValueSet/provenance-entity-role	http://hl7.org/fhir/ValueSet/provenance-entity-role
+	instantiates		unmatched
+http://hl7.org/fhir/ValueSet/quantity-comparator	http://hl7.org/fhir/ValueSet/quantity-comparator
+	ad		unmatched
+http://hl7.org/fhir/ValueSet/related-artifact-type	http://hl7.org/fhir/ValueSet/related-artifact-type
+	amended-with		unmatched
+	amends		unmatched
+	appended-with		unmatched
+	appends		unmatched
+	cite-as		unmatched
+	cited-by		unmatched
+	cites		unmatched
+	comment-in		unmatched
+	comments-on		unmatched
+	contained-in		unmatched
+	contains		unmatched
+	correction-in		unmatched
+	corrects		unmatched
+	created-with		unmatched
+	documents		unmatched
+	part-of		unmatched
+	replaced-with		unmatched
+	replaces		unmatched
+	retracted-by		unmatched
+	retracts		unmatched
+	signs		unmatched
+	similar-to		unmatched
+	specification-of		unmatched
+	supported-with		unmatched
+	supports		unmatched
+	transformed-into		unmatched
+	transformed-with		unmatched
+	transforms		unmatched
+http://hl7.org/fhir/ValueSet/resource-types	http://hl7.org/fhir/ValueSet/resource-types
+	DeviceAssociation	Device	wider
+	DeviceUsage	DeviceUseStatement	equivalent
+	DocumentReference	DocumentReference	equivalent
+	DocumentReference	Media	wider
+	DocumentReference	DocumentReference	wider
+	EncounterHistory	Encounter	wider
+	EncounterHistory	Encounter	related
+	MedicinalProductDefinition	MedicinalProduct	equivalent
+	MedicinalProductDefinition	MedicinalProduct	wider
+	RequestOrchestration	RequestGroup	equivalent
+	SubstanceDefinition	SubstanceSpecification	equivalent
+	ActorDefinition		unmatched
+	ActorDefinition	Basic	related
+	AdministrableProductDefinition		unmatched
+	AdministrableProductDefinition	Basic	related
+	ArtifactAssessment		unmatched
+	ArtifactAssessment	Basic	related
+	BiologicallyDerivedProductDispense		unmatched
+	BiologicallyDerivedProductDispense	Basic	related
+	Citation		unmatched
+	Citation	Basic	related
+	ClinicalUseDefinition		unmatched
+	ClinicalUseDefinition	Basic	related
+	ConditionDefinition		unmatched
+	ConditionDefinition	Basic	related
+	DeviceDispense		unmatched
+	DeviceDispense	Basic	related
+	EvidenceReport		unmatched
+	EvidenceReport	Basic	related
+	FormularyItem		unmatched
+	FormularyItem	Basic	related
+	GenomicStudy		unmatched
+	GenomicStudy	Basic	related
+	ImagingSelection		unmatched
+	ImagingSelection	Basic	related
+	Ingredient		unmatched
+	Ingredient	Basic	related
+	InventoryItem		unmatched
+	InventoryItem	Basic	related
+	InventoryReport		unmatched
+	InventoryReport	Basic	related
+	ManufacturedItemDefinition		unmatched
+	ManufacturedItemDefinition	Basic	related
+	NutritionIntake		unmatched
+	NutritionIntake	Basic	related
+	NutritionProduct		unmatched
+	NutritionProduct	Basic	related
+	PackagedProductDefinition		unmatched
+	PackagedProductDefinition	Basic	related
+	Permission		unmatched
+	Permission	Basic	related
+	RegulatedAuthorization		unmatched
+	RegulatedAuthorization	Basic	related
+	Requirements		unmatched
+	Requirements	Basic	related
+	SubscriptionStatus		unmatched
+	SubscriptionStatus	Basic	related
+	SubscriptionTopic		unmatched
+	SubscriptionTopic	Basic	related
+	SubstanceNucleicAcid		unmatched
+	SubstanceNucleicAcid	Basic	related
+	SubstancePolymer		unmatched
+	SubstancePolymer	Basic	related
+	SubstanceProtein		unmatched
+	SubstanceProtein	Basic	related
+	SubstanceReferenceInformation		unmatched
+	SubstanceReferenceInformation	Basic	related
+	SubstanceSourceMaterial		unmatched
+	SubstanceSourceMaterial	Basic	related
+	TestPlan		unmatched
+	TestPlan	Basic	related
+	Transport		unmatched
+	Transport	Basic	related
+	Availability	Basic	related
+	BackboneType	Basic	related
+	Base	Basic	related
+	CodeableReference	CodeableConcept	wider
+	CodeableReference	Reference	wider
+	DataType	Basic	related
+	ExtendedContactDetail	Basic	related
+	MonetaryComponent	Basic	related
+	PrimitiveType	Basic	related
+	RatioRange	Basic	related
+	VirtualServiceDetail	Basic	related
+http://hl7.org/fhir/ValueSet/search-modifier-code	http://hl7.org/fhir/ValueSet/search-modifier-code
+	code-text	text	narrower
+	of-type	ofType	equivalent
+	text-advanced	text	narrower
+	iterate		unmatched
+http://hl7.org/fhir/ValueSet/subscription-status	http://hl7.org/fhir/ValueSet/subscription-status
+	entered-in-error		unmatched
+http://hl7.org/fhir/ValueSet/supplydelivery-supplyitemtype	http://hl7.org/fhir/ValueSet/supplydelivery-type
+	biologicallyderivedproduct		unmatched
+http://hl7.org/fhir/ValueSet/testscript-operation-codes	http://hl7.org/fhir/ValueSet/testscript-operation-codes
+	history-instance		unmatched
+	history-system		unmatched
+	history-type		unmatched
+	operation		unmatched
+	search-compartment		unmatched
+	search-system		unmatched
+	search-type		unmatched
+http://hl7.org/fhir/ValueSet/ucum-common	http://hl7.org/fhir/ValueSet/ucum-common
+	%/100		unmatched
+	/(2.h)		unmatched
+	/10*4		unmatched
+	/100.g		unmatched
+	/min/10*3		unmatched
+	10*-3		unmatched
+	10*-6		unmatched
+	U/(10.g)		unmatched
+	U/kg		unmatched
+	U/mmol		unmatched
+	[IU]/10*9		unmatched
+	[kp_C]		unmatched
+	ag		unmatched
+	mL/min/1.73.m2		unmatched
+	mU/mmol		unmatched
+	mg/d/1.73.m2		unmatched
+	mmol/h/mg		unmatched
+	nU		unmatched
+	nmol/L/mmol		unmatched
+	nmol/h/mg		unmatched
+	nmol/m/mg		unmatched
+	nmol/min/10*6		unmatched
+	nmol/min/mg		unmatched
+	pmol/h/mg		unmatched
+	pmol/mg		unmatched
+	pmol/min/mg		unmatched
+	umol/h/mg		unmatched
+http://hl7.org/fhir/ValueSet/udi-entry-type	http://hl7.org/fhir/ValueSet/udi-entry-type
+	electronic-transmission		unmatched
+http://hl7.org/fhir/ValueSet/verificationresult-status	http://hl7.org/fhir/ValueSet/verificationresult-status
+	entered-in-error		unmatched
+http://terminology.hl7.org/ValueSet/study-type	http://hl7.org/fhir/ValueSet/study-type
+	RCTandCohort		unmatched
+	cross-section		unmatched
+http://terminology.hl7.org/ValueSet/v3-EntityNamePartQualifier	http://hl7.org/fhir/ValueSet/name-part-qualifier
+	CON		unmatched
+	DEV		unmatched
+	FLAV		unmatched
+	FORMUL		unmatched
+	FRM		unmatched
+	INV		unmatched
+	POPUL		unmatched
+	PharmaceuticalEntityNamePartQualifiers		unmatched
+	SCI		unmatched
+	STR		unmatched
+	TIME		unmatched
+	TITLE		unmatched
+	TMK		unmatched
+	USE		unmatched
+	_OrganizationNamePartQualifier		unmatched
+	_PersonNamePartAffixTypes		unmatched
+	_PersonNamePartChangeQualifier		unmatched
+	_PersonNamePartMiscQualifier		unmatched
+	_PersonNamePartQualifier		unmatched
+http://terminology.hl7.org/ValueSet/v3-MediaType	http://hl7.org/fhir/ValueSet/media-type
+	application		unmatched
+	application/dicom		unmatched
+	application/msword		unmatched
+	application/pdf		unmatched
+	audio/basic		unmatched
+	audio/k32adpcm		unmatched
+	audio/mpeg		unmatched
+	image/g3fax		unmatched
+	image/gif		unmatched
+	image/jpeg		unmatched
+	image/png		unmatched
+	image/tiff		unmatched
+	model		unmatched
+	model/vrml		unmatched
+	multipart		unmatched
+	multipart/x-hl7-cda-level-one		unmatched
+	multipart/x-hl7-cda-level1		unmatched
+	text		unmatched
+	text/html		unmatched
+	text/plain		unmatched
+	text/rtf		unmatched
+	text/sgml		unmatched
+	text/x-hl7-ft		unmatched
+	text/x-hl7-text+xml		unmatched
+	text/xml		unmatched
+	video/mp4		unmatched
+	video/mpeg		unmatched
+	video/quicktime		unmatched
+	video/webm		unmatched
+	video/x-avi		unmatched
+	video/x-ms-wmv		unmatched

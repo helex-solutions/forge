@@ -1,0 +1,41 @@
+{
+  "stepCount": [
+    {
+      "uid": "sh-step-001",
+      "startTime": "2024-01-15T08:00:00.000+02:00",
+      "endTime":   "2024-01-15T08:30:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "updateTime": "2024-01-15T08:30:05.000+02:00",
+      "clientDataId":  "client-step-001",
+      "clientVersion": 1,
+      "count": 2143,
+      "distanceMeters": 1456.7,
+      "energyKcal": 87.5,
+      "speedMetersPerSec": 0.81,
+      "dataSource": {
+        "appPackageName": "com.sec.android.app.shealth",
+        "appVersion":     "6.27.0",
+        "deviceId":       "watch-1",
+        "platformType":   "WEARABLE",
+        "dataOrigin":     "SHEALTH"
+      },
+      "device": {
+        "manufacturer":   "Samsung",
+        "model":          "Galaxy Watch6",
+        "hardwareVersion": "SM-R940",
+        "firmwareVersion": "R940XXU1AWE2",
+        "softwareVersion": "1.0.13.2",
+        "deviceType":      "WATCH"
+      }
+    },
+    {
+      "uid": "sh-step-002",
+      "startTime": "2024-01-15T08:30:00.000+02:00",
+      "endTime":   "2024-01-15T09:00:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "count": 1856,
+      "distanceMeters": 1212.4,
+      "energyKcal": 71.0
+    }
+  ]
+}

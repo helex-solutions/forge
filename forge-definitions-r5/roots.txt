@@ -1,0 +1,115 @@
+# Resource types whose R5 base definitions are published in forge-definitions-r5.
+# The generator adds everything reachable from these (base chain, datatypes,
+# primitives, required-binding ValueSets and their CodeSystems).
+#
+# A type belongs here when a consuming module validates it with the shared HAPI
+# validator (commons-fhir ProfileValidatorCore) or evaluates FHIRPath over it.
+# Without its base definition HAPI cannot even parse the resource: it reports
+# FATAL "unknown or unrecognized resource name". Add a line, regenerate, bump
+# the Forge version.
+
+# hsd — OrganizationSubunit, HsdDevice, HsdDeviceDefinition, HsdEndpoint,
+#       HsdHealthcareService, HsdLocation (+ HsdAgent* on Device*)
+Organization
+Device
+DeviceDefinition
+Endpoint
+HealthcareService
+Location
+
+# mdm — organization, practitioner, practitioner-role, organization-affiliation profiles
+Practitioner
+PractitionerRole
+OrganizationAffiliation
+
+# ins — coverage profiles
+Coverage
+CoverageEligibilityResponse
+InsurancePlan
+
+# meds — Immunization profiles (MEDS.41.1)
+Immunization
+
+# doc — FHIRPath scoring / $apply over questionnaires
+Questionnaire
+QuestionnaireResponse
+
+# hsd, mdm — module extension definitions
+Extension
+
+# Profile coverage for every FIS-routed type (the consuming application: profiles and served-JSON
+# conformance tests per module). Grouped by the module that serves the type.
+# pam — EncounterPam, EncounterHistoryPam, EpisodeOfCarePam; gp also serves EpisodeOfCare
+Encounter
+EncounterHistory
+EpisodeOfCare
+
+# cdr — clinical records
+AllergyIntolerance
+CarePlan
+ClinicalImpression
+Condition
+DetectedIssue
+FamilyMemberHistory
+Flag
+Goal
+List
+Procedure
+
+# cdr, bia, meds — AdverseEvent / RiskAssessment
+AdverseEvent
+RiskAssessment
+
+# doc, lab, hrm, cdr — documents
+Composition
+DocumentReference
+
+# meds, phr — medication workflow
+ImmunizationRecommendation
+MedicationAdministration
+MedicationDispense
+
+# acc — billing (ChargeItem: the contained line ChargeItem of an employer invoice, ACC.37)
+Account
+ChargeItem
+Claim
+Invoice
+PaymentReconciliation
+
+# ins — eligibility request (response already listed)
+CoverageEligibilityRequest
+
+# cal — appointment responses
+AppointmentResponse
+
+# crm — price list
+ChargeItemDefinition
+
+# cql — knowledge artefacts
+Library
+Measure
+
+# team, sys, bob, sub
+CareTeam
+AuditEvent
+Provenance
+Binary
+SubscriptionTopic
+
+# lab — pathology specimen pathway (LAB.50) and the lab result surface.
+# Observation covers 62 emr profiles across lab/cdr/phr and the LT lab IG's 29;
+# Substance is the specimen additive. Before these five, every profile on them
+# validated vacuously: HAPI reported FATAL "unknown or unrecognized resource
+# name" and no profile rule ran.
+Specimen
+ServiceRequest
+DiagnosticReport
+Observation
+Substance
+
+# lab — blood bank (LAB.60): the blood unit and its issue to a patient.
+# Without these two every BloodBank projection validated vacuously (HAPI FATAL
+# "unknown or unrecognized resource name"); the three HL7
+# BiologicallyDerivedProduct extensions already shipped had no base to sit on.
+BiologicallyDerivedProduct
+BiologicallyDerivedProductDispense

@@ -1,0 +1,26 @@
+{
+  "activities-heart": [
+    {
+      "dateTime": "2024-01-15",
+      "value": {
+        "customHeartRateZones": [],
+        "heartRateZones": [
+          { "caloriesOut": 1234.5, "max": 91,  "min": 30, "minutes": 825, "name": "Out of Range" },
+          { "caloriesOut": 567.1,  "max": 127, "min": 91, "minutes": 60,  "name": "Fat Burn" }
+        ],
+        "restingHeartRate": 70
+      }
+    }
+  ],
+  "activities-heart-intraday": {
+    "dataset": [
+      { "time": "00:00:00", "value": 70 },
+      { "time": "00:01:00", "value": 71 },
+      { "time": "00:02:00", "value": 72 },
+      { "time": "00:03:00", "value": 70 },
+      { "time": "00:04:00", "value": 69 }
+    ],
+    "datasetInterval": 1,
+    "datasetType": "minute"
+  }
+}

@@ -1,0 +1,43 @@
+# The round-trip corpus: the elements a release requires that the converted examples of the other release have nothing for (JSON in, JSON out).
+# Written by ./gradlew :forge-core:roundTripCorpus (RoundTripCorpus). Do not edit.
+# direction	element, in the release converted to	examples
+r5-r6-r5	AuditEvent.type	13
+r5-r6-r5	Claim.subject	17
+r5-r6-r5	ClaimResponse.subject	5
+r5-r6-r5	ClinicalUseDefinition.subject	1
+r5-r6-r5	Composition.relatesTo.target[x]	1
+r5-r6-r5	Composition.relatesTo.type	1
+r5-r6-r5	DeviceAssociation.relationship	1
+r5-r6-r5	DeviceDefinition.status	1
+r5-r6-r5	DeviceMetric.status	1
+r5-r6-r5	DeviceRequest.product[x]	4
+r5-r6-r5	EpisodeOfCare.subject	1
+r5-r6-r5	ExplanationOfBenefit.subject	2
+r5-r6-r5	MedicationAdministration.occurrence[x]	14
+r5-r6-r5	MedicinalProductDefinition.status	2
+r5-r6-r5	PackagedProductDefinition.status	1
+r5-r6-r5	Requirements.actor.reference	2
+r5-r6-r5	Specimen.processing.additive.type	1
+r5-r6-r5	Task.focus.value[x]	11
+r5-r6-r5	VisionPrescription.intent	2
+r6-r5-r6	Account.guarantor.party	1
+r6-r5-r6	ActivityDefinition.instance	1
+r6-r5-r6	AuditEvent.code	13
+r6-r5-r6	Claim.patient	17
+r6-r5-r6	ClaimResponse.patient	5
+r6-r5-r6	Composition.relatesTo.type	1
+r6-r5-r6	DeviceDefinition.hasPart.reference	1
+r6-r5-r6	DeviceDefinition.version.value	1
+r6-r5-r6	DeviceRequest.code	5
+r6-r5-r6	EpisodeOfCare.patient	1
+r6-r5-r6	EvidenceVariable.type	3
+r6-r5-r6	ExplanationOfBenefit.patient	2
+r6-r5-r6	Group.type	3
+r6-r5-r6	Medication.instance	8
+r6-r5-r6	MedicationAdministration.occurence[x]	14
+r6-r5-r6	NutritionIntake.consumedItem	4
+r6-r5-r6	PlanDefinition.instance	2
+r6-r5-r6	ResearchStudy.comparisonGroup.name	1
+r6-r5-r6	ResearchStudy.type	1
+r6-r5-r6	Substance.instance	6
+r6-r5-r6	TerminologyCapabilities.codeSystem.content	1

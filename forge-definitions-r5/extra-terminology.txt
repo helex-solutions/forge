@@ -1,0 +1,13 @@
+# ValueSets / CodeSystems shipped in forge-definitions-r5 although no REQUIRED
+# binding reaches them. The generator follows only required bindings, so a
+# system that R5 binds as example/preferred/extensible is not shipped and HAPI
+# reports ERROR "Unknown Code System" for every valid code an emr module emits
+# from it. One canonical per line (a ValueSet pulls in the CodeSystems it
+# includes); name the consuming module that emits it. `#` starts a comment.
+# Add a line, regenerate, bump the Forge version.
+
+# lab — blood bank (LAB.60): BloodUnitFhirComposer emits
+# BiologicallyDerivedProduct.productCategory and .productStatus from these HL7
+# R5 CodeSystems; R5 binds both as EXAMPLE.
+http://hl7.org/fhir/ValueSet/product-category
+http://hl7.org/fhir/ValueSet/biologicallyderived-product-status

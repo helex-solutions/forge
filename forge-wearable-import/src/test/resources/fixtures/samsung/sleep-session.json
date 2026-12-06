@@ -1,0 +1,32 @@
+{
+  "sleepSession": [
+    {
+      "uid": "sh-sleep-001",
+      "startTime": "2024-01-15T23:30:00.000+02:00",
+      "endTime":   "2024-01-16T07:00:00.000+02:00",
+      "zoneOffset": "+02:00",
+      "sleepScore": 86,
+      "efficiency": 92,
+      "minutesAsleep": 442,
+      "minutesAwake": 28,
+      "timeInBed": 470,
+      "stages": [
+        { "startTime": "2024-01-15T23:30:00.000+02:00",
+          "endTime":   "2024-01-15T23:45:00.000+02:00",
+          "stage": "awake" },
+        { "startTime": "2024-01-15T23:45:00.000+02:00",
+          "endTime":   "2024-01-16T01:00:00.000+02:00",
+          "stage": "light" },
+        { "startTime": "2024-01-16T01:00:00.000+02:00",
+          "endTime":   "2024-01-16T02:30:00.000+02:00",
+          "stage": "deep" },
+        { "startTime": "2024-01-16T02:30:00.000+02:00",
+          "endTime":   "2024-01-16T04:00:00.000+02:00",
+          "stage": "rem" },
+        { "startTime": "2024-01-16T04:00:00.000+02:00",
+          "endTime":   "2024-01-16T07:00:00.000+02:00",
+          "stage": "light" }
+      ]
+    }
+  ]
+}

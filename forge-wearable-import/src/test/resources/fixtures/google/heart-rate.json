@@ -1,0 +1,22 @@
+{
+  "heartRate": [
+    {
+      "startTime": "2024-01-15T08:00:00.000",
+      "endTime":   "2024-01-15T08:00:05.000",
+      "startZoneOffset": "+02:00",
+      "endZoneOffset":   "+02:00",
+      "samples": [
+        { "time": "2024-01-15T08:00:00.000", "beatsPerMinute": 72 },
+        { "time": "2024-01-15T08:00:01.000", "beatsPerMinute": 73 },
+        { "time": "2024-01-15T08:00:02.000", "beatsPerMinute": 74 },
+        { "time": "2024-01-15T08:00:03.000", "beatsPerMinute": 73 },
+        { "time": "2024-01-15T08:00:04.000", "beatsPerMinute": 72 }
+      ],
+      "metadata": {
+        "dataOriginPackageName": "com.samsung.android.wear",
+        "recordingMethod": "automatically-recorded",
+        "device": { "manufacturer": "Samsung", "model": "Galaxy Watch5", "type": "watch" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Model coverage: every element of FHIR R5 a Forge class does not hold as the release defines it.
+# Written by ./gradlew :forge-core:modelCoverage -Prelease=R5 (ModelCoverage) from shapes-r5.tsv. Do not edit.
+# 204 types with a class, 204 of them whole; 0 elements not held as defined. No class: 6 (BackboneType, Base, CanonicalResource, DataType, MetadataResource, PrimitiveType).

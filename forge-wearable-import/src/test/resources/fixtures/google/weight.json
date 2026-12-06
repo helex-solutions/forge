@@ -1,0 +1,25 @@
+{
+  "weight": [
+    {
+      "time": "2024-01-15T07:30:00.000",
+      "zoneOffset": "+02:00",
+      "weight": { "value": 78.5, "unit": "kg" },
+      "metadata": {
+        "id": "39d7c1b0-9f3e-4d2a-b9d8-1c2b3a4d5e6f",
+        "dataOriginPackageName": "com.google.android.apps.fitness",
+        "lastModifiedTime": "2024-01-15T07:30:01.000",
+        "recordingMethod": "manual-entry",
+        "device": { "manufacturer": "Withings", "model": "Body+", "type": "scale" }
+      }
+    },
+    {
+      "time": "2024-01-16T07:32:00.000",
+      "zoneOffset": "+02:00",
+      "weight": 78.2,
+      "metadata": {
+        "dataOriginPackageName": "com.samsung.android.shealth",
+        "recordingMethod": "automatically-recorded"
+      }
+    }
+  ]
+}

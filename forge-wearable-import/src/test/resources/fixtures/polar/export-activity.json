@@ -1,0 +1,72 @@
+{
+  "exportVersion": "1.0",
+  "date": "2026-06-01",
+  "summary": {
+    "startTime": "00:00:00.000",
+    "endTime": "23:59:59.000",
+    "stepCount": 7109,
+    "stepsDistance": 4933.8,
+    "calories": 3350,
+    "sleepQuality": 0.77791,
+    "sleepDuration": "PT25260S",
+    "inactivityAlertCount": 3,
+    "dailyMetMinutes": 189.825,
+    "activityLevels": [
+      {
+        "level": "NO_DATA",
+        "duration": "PT0S"
+      },
+      {
+        "level": "SLEEP",
+        "duration": "PT25710S"
+      },
+      {
+        "level": "SEDENTARY",
+        "duration": "PT38250S"
+      },
+      {
+        "level": "LIGHT",
+        "duration": "PT14400S"
+      },
+      {
+        "level": "MODERATE",
+        "duration": "PT7200S"
+      },
+      {
+        "level": "VIGOROUS",
+        "duration": "PT840S"
+      }
+    ]
+  },
+  "samples": {
+    "mets": [
+      {
+        "localTime": "00:00:00.000",
+        "value": 0.9
+      },
+      {
+        "localTime": "00:00:30.000",
+        "value": 1.1
+      },
+      {
+        "localTime": "00:01:00.000",
+        "value": 3.4
+      }
+    ],
+    "steps": [
+      {
+        "localTime": "00:00:00.000",
+        "value": 0
+      },
+      {
+        "localTime": "00:00:30.000",
+        "value": 12
+      },
+      {
+        "localTime": "00:01:00.000",
+        "value": 40
+      }
+    ]
+  },
+  "physicalInformation": {}
+}

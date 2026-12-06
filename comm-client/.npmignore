@@ -1,0 +1,16 @@
+# What to exclude from the published tarball. Ship dist/ + README + PUBLISHING + LICENSE only.
+src/
+out-tsc/
+test-output/
+node_modules/
+tsconfig.json
+tsconfig.lib.json
+tsconfig.spec.json
+vite.config.mts
+vite.config.ts
+.gitignore
+.eslintrc*
+eslint.config.*
+*.spec.*
+*.test.*
+*.tsbuildinfo
