@@ -675,3 +675,11 @@ subsystem and its published WSDL (2026-12-03). Wire form unchanged elsewhere.
 - **New `tht.TervishoiutootajamuudatusRequest` / `Response`.** The health-care workers whose register
   entry changed in a period, each with personal code, name, registration number, profession,
   specialities and workplaces; change-type constants on the request.
+
+## 1.2.0 — the Estonian layer in its own repository
+
+**No API or behaviour change from 1.1.2.** `forge-ee`, `forge-ee-xsl`, `forge-xroad` and
+`forge-ig-gen` (with the `forge-ig/` logical models) are now developed and published from
+`helex-solutions/forge-ee`, under the same coordinates and Java packages; their 1.2.0 builds on the
+modules of this repository at 1.2.0. A consumer changes nothing but the version. This repository
+starts a new history: a checkout of the old one must be cloned again rather than pulled.
