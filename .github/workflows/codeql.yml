@@ -11,6 +11,8 @@ on:
     branches: [main]
   schedule:
     - cron: '41 3 * * 1'
+  # By hand, e.g. right after the repository goes public, instead of waiting for the next push.
+  workflow_dispatch:
 
 permissions:
   contents: read
