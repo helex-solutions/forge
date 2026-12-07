@@ -19,6 +19,13 @@ plugins {
  */
 fun envOrNull(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank() }
 
+/**
+ * A Maven Central release build (`-Pcentral=true`): every module also gets a javadoc jar, every
+ * artifact is signed, and the publications go to a local staging directory that `centralBundle`
+ * zips for the Central Portal. An ordinary build and the GitHub Packages publish are unchanged.
+ */
+val centralRelease = providers.gradleProperty("central").orNull == "true"
+
 allprojects {
     group = "org.helex.forge"
     // version is inherited from gradle.properties — see the `version=` line
@@ -81,6 +88,13 @@ subprojects {
             // there was no browsable HTML anywhere. Sources stay — they are 10-640 KB
             // and IDEs actually use them. Browsable API docs belong on a site: see
             // the `aggregateJavadoc` / `javadocIndex` tasks below.
+            //
+            // Maven Central is the exception: it requires a javadoc jar, and its storage is
+            // not metered. A Central build (-Pcentral=true) adds one; GitHub Packages never
+            // receives it.
+            if (centralRelease) {
+                withJavadocJar()
+            }
         }
 
         val libs =
@@ -154,6 +168,15 @@ subprojects {
                 }
             }
             repositories {
+                // Maven Central takes a release as one uploaded bundle, not as a Maven deploy:
+                // a Central build publishes every module into this directory, and the root
+                // `centralBundle` task zips it for the Central Portal upload.
+                if (centralRelease) {
+                    maven {
+                        name = "CentralStaging"
+                        url = uri(rootProject.layout.buildDirectory.dir("central-staging"))
+                    }
+                }
                 maven {
                     name = "GitHubPackages"
                     url = uri("https://maven.pkg.github.com/helex-solutions/forge")
@@ -166,6 +189,102 @@ subprojects {
                 }
             }
         }
+
+        // Javadoc runs no annotation processors, so it cannot read Lombok's `onMethod_` (the
+        // generated resources use it on hundreds of fields) and fails with `cannot find symbol`.
+        // A Central build documents the delomboked sources instead, which also puts the
+        // generated getters and setters into the published javadoc.
+        val hasJavaSources = fileTree("src/main/java") { include("**/*.java") }.any()
+        if (centralRelease && hasJavaSources) {
+            val delombokTool = configurations.create("delombokTool")
+            dependencies.add(delombokTool.name, libs.findLibrary("lombok").get())
+            val mainSources = extensions.getByType<SourceSetContainer>().getByName("main")
+            val delombokDir = layout.buildDirectory.dir("delombok")
+            val toolchains = extensions.getByType<JavaToolchainService>()
+            val delombok =
+                tasks.register<JavaExec>("delombok") {
+                    javaLauncher.set(
+                        toolchains.launcherFor {
+                            languageVersion.set(JavaLanguageVersion.of(25))
+                        },
+                    )
+                    classpath = delombokTool
+                    mainClass.set("lombok.launch.Main")
+                    inputs.files(mainSources.java.srcDirs)
+                    outputs.dir(delombokDir)
+                    doFirst { delete(delombokDir) }
+                    argumentProviders.add(
+                        CommandLineArgumentProvider {
+                            listOf("delombok") +
+                                mainSources.java.srcDirs
+                                    .filter { it.exists() }
+                                    .map { it.absolutePath } +
+                                listOf(
+                                    "-d",
+                                    delombokDir.get().asFile.absolutePath,
+                                    "--classpath=" + mainSources.compileClasspath.asPath,
+                                )
+                        },
+                    )
+                }
+            tasks.named<Javadoc>("javadoc") {
+                dependsOn(delombok)
+                setSource(delombokDir)
+            }
+        }
+
+        // Central rejects an unsigned file. The key never touches disk: CI passes the
+        // ASCII-armoured private key and its passphrase as environment variables.
+        if (centralRelease) {
+            apply(plugin = "signing")
+            extensions.configure<SigningExtension> {
+                val key =
+                    envOrNull("SIGNING_KEY")
+                        ?: error("-Pcentral=true needs SIGNING_KEY (an ASCII-armoured private key)")
+                useInMemoryPgpKeys(key, envOrNull("SIGNING_PASSWORD"))
+                sign(extensions.getByType<PublishingExtension>().publications["maven"])
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Maven Central bundle
+// ---------------------------------------------------------------------------
+// `./gradlew -Pcentral=true centralBundle` -> build/central-bundle.zip: every module's jars, POM,
+// Gradle module file, signatures and checksums in the Maven layout, which is what the Central
+// Portal's upload API takes. maven-metadata files are left out: Central builds its own.
+if (centralRelease) {
+    val staging = layout.buildDirectory.dir("central-staging")
+    val cleanStaging =
+        tasks.register<Delete>("cleanCentralStaging") {
+            delete(staging)
+        }
+    subprojects {
+        tasks.matching { it.name == "publishMavenPublicationToCentralStagingRepository" }.configureEach {
+            dependsOn(cleanStaging)
+        }
+    }
+    tasks.register<Zip>("centralBundle") {
+        group = "publishing"
+        description = "Zips the signed Maven Central release of every module for the Central Portal."
+        dependsOn(
+            subprojects.mapNotNull { p ->
+                if (p
+                        .file(
+                            "build.gradle.kts",
+                        ).exists()
+                ) {
+                    "${p.path}:publishMavenPublicationToCentralStagingRepository"
+                } else {
+                    null
+                }
+            },
+        )
+        from(staging)
+        exclude("**/maven-metadata*")
+        destinationDirectory.set(layout.buildDirectory)
+        archiveFileName.set("central-bundle.zip")
     }
 }
 
