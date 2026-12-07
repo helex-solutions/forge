@@ -186,11 +186,9 @@ This repo follows the same conventions as the HelexEMR monorepo:
 ## License and third-party material
 
 Forge is licensed under the [Apache License 2.0](LICENSE). It redistributes and
-builds on material from the HL7® FHIR® standard (CC0), HL7 V3 / CDA® R2 XML
-schemas (HL7's BSD-style terms, kept in each file) and Estonian national
-e-health schemas and samples. [`NOTICE`](NOTICE) lists each source, its terms
-and the third-party terminologies (SNOMED CT®, LOINC®, UCUM) that need their
-own licences. `LICENSE` and `NOTICE` ship in every jar under `META-INF/`.
+builds on material from the HL7® FHIR® standard (CC0). [`NOTICE`](NOTICE) lists
+each source, its terms and the third-party terminologies (SNOMED CT®, LOINC®,
+UCUM) that need their own licences. `LICENSE` and `NOTICE` ship in every jar under `META-INF/`.
 
 This product includes software developed by Health Level Seven.
 
