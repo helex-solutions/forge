@@ -1,0 +1,116 @@
+name: Publish to Maven Central
+
+# A Maven Central release of every Forge module: signed jars, sources and javadoc, uploaded to the
+# Central Portal as one bundle.
+#
+# Manual only. A Central release is permanent: a version can never be deleted or replaced, so it
+# is never a side effect of a push. The upload is USER_MANAGED: Central validates the bundle, and
+# the release goes public only when someone presses Publish on the deployment at
+# central.sonatype.com (or pass `release: true` once the process is trusted).
+#
+# The secrets live on the `maven-central` environment, not on the repository, so a workflow that
+# does not name that environment cannot read them:
+#   CENTRAL_TOKEN_USERNAME / CENTRAL_TOKEN_PASSWORD  a Central Portal user token
+#   SIGNING_KEY       the ASCII-armoured private key whose public half is on keys.openpgp.org
+#   SIGNING_PASSWORD  its passphrase
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 1.2.1). Must not exist on Central yet.'
+        required: true
+      release:
+        description: 'Publish automatically after validation (otherwise press Publish in the Central Portal)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-central
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  central:
+    name: Build, sign and upload
+    # Never a self-hosted runner: this job holds the signing key.
+    runs-on: ubuntu-latest
+    environment: maven-central
+    timeout-minutes: 60
+    steps:
+      - name: Validate the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$VERSION' is not a release version (X.Y.Z); Central takes no snapshots here."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK + Gradle
+        uses: ./.github/actions/forge-build-setup
+
+      - name: Test
+        run: ./gradlew test --no-daemon --warning-mode=none
+
+      - name: Build the signed bundle
+        env:
+          VERSION: ${{ inputs.version }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          ./gradlew -Pcentral=true -Pversion="$VERSION" centralBundle --no-daemon --warning-mode=none
+          unzip -l build/central-bundle.zip | tail -1
+
+      - name: Upload to the Central Portal
+        id: upload
+        env:
+          VERSION: ${{ inputs.version }}
+          RELEASE: ${{ inputs.release }}
+          CENTRAL_USER: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_PASS: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          type=USER_MANAGED
+          [ "$RELEASE" = true ] && type=AUTOMATIC
+          auth=$(printf '%s:%s' "$CENTRAL_USER" "$CENTRAL_PASS" | base64 -w0)
+          id=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $auth" \
+            -F "bundle=@build/central-bundle.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?name=forge-$VERSION&publishingType=$type")
+          echo "Deployment $id ($type)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for validation
+        env:
+          ID: ${{ steps.upload.outputs.id }}
+          CENTRAL_USER: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_PASS: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          auth=$(printf '%s:%s' "$CENTRAL_USER" "$CENTRAL_PASS" | base64 -w0)
+          for _ in $(seq 1 60); do
+            status=$(curl -fsS -X POST -H "Authorization: Bearer $auth" \
+              "https://central.sonatype.com/api/v1/publisher/status?id=$ID")
+            state=$(jq -r .deploymentState <<<"$status")
+            echo "state: $state"
+            case "$state" in
+              VALIDATED)
+                echo "::notice::Validated. Press Publish on deployment $ID at https://central.sonatype.com/publishing/deployments"
+                exit 0 ;;
+              PUBLISHING|PUBLISHED) exit 0 ;;
+              FAILED)
+                jq . <<<"$status"
+                exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Deployment $ID was not validated within 20 minutes."
+          exit 1
