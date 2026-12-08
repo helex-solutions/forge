@@ -33,8 +33,9 @@ import org.helex.forge.validation.ValidationError;
 
 /**
  * FHIR Evidence — one finding of the R5 <i>Evidence and Statistics</i> model: which variables play
- * which role ({@link VariableDefinition}), how the study was designed, the estimate with its sample
- * size and attribute estimates ({@link Statistic}) and the GRADE-style {@link Certainty} rating.
+ * which role ({@link R5.VariableDefinition}), how the study was designed, the estimate with its
+ * sample size and attribute estimates ({@link R5.Statistic}) and the GRADE-style {@link
+ * R5.Certainty} rating.
  *
  * <p>Hand-written in FHIR <b>R5</b> shape, one class, no R4 variant: the flat R4 {@code
  * exposureBackground} / {@code exposureVariant} / {@code outcome} triple is gone, replaced by

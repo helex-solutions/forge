@@ -38,13 +38,14 @@ import org.helex.forge.validation.ValidationError;
 
 /**
  * FHIR EvidenceVariable — the definition of one variable of an {@link Evidence}: a population, an
- * exposure, an outcome — as a {@link Characteristic} tree.
+ * exposure, an outcome — as a {@link R5.Characteristic} tree.
  *
  * <p>Hand-written in FHIR <b>R5</b> shape, one class, no R4 variant: {@code versionAlgorithm[x]},
  * {@code shortTitle}, {@code copyrightLabel}, {@code actual}, {@code handling}, typed {@link
- * Category} and the recursive {@link Characteristic} ({@code definition*} slots, {@link
- * Characteristic.ByTypeAndValue}, {@link Characteristic.ByCombination} with nested
- * characteristics, {@code instances[x]}, {@code duration[x]}, {@link Characteristic.TimeFromEvent}).
+ * R5.Category} and the recursive {@link R5.Characteristic} ({@code definition*} slots, {@link
+ * R5.Characteristic.ByTypeAndValue}, {@link R5.Characteristic.ByCombination} with nested
+ * characteristics, {@code instances[x]}, {@code duration[x]}, {@link
+ * R5.Characteristic.TimeFromEvent}).
  * The R4-only {@code subtitle}, {@code jurisdiction} and {@code topic} are not in the R5 definition
  * and are gone. R4 wire output is an edge conversion in the consumer, not a second model.
  *
