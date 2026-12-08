@@ -192,10 +192,11 @@ subprojects {
 
         // Javadoc runs no annotation processors, so it cannot read Lombok's `onMethod_` (the
         // generated resources use it on hundreds of fields) and fails with `cannot find symbol`.
-        // A Central build documents the delomboked sources instead, which also puts the
-        // generated getters and setters into the published javadoc.
+        // Both javadoc runs therefore document delomboked sources: a Central build's per-module
+        // `javadoc`, and `aggregateJavadoc` at the root, which reads every module's `delombok`
+        // output. That also puts the generated getters and setters into the javadoc.
         val hasJavaSources = fileTree("src/main/java") { include("**/*.java") }.any()
-        if (centralRelease && hasJavaSources) {
+        if (hasJavaSources) {
             val delombokTool = configurations.create("delombokTool")
             dependencies.add(delombokTool.name, libs.findLibrary("lombok").get())
             val mainSources = extensions.getByType<SourceSetContainer>().getByName("main")
@@ -227,9 +228,11 @@ subprojects {
                         },
                     )
                 }
-            tasks.named<Javadoc>("javadoc") {
-                dependsOn(delombok)
-                setSource(delombokDir)
+            if (centralRelease) {
+                tasks.named<Javadoc>("javadoc") {
+                    dependsOn(delombok)
+                    setSource(delombokDir)
+                }
             }
         }
 
@@ -306,14 +309,13 @@ if (centralRelease) {
 // cross-module references only resolve when the classes are documented in the
 // same javadoc run. It also yields one index and one search box instead of ten.
 //
-// Lombok-generated members (getters, builders) are absent by design. Javadoc
-// runs no annotation processors, and delombok would mean a second source
-// pipeline to keep honest. So a doc comment must not `{@link}` a generated
-// accessor (`ReferenceRange#getSource()`) — javadoc reports `reference not
-// found` and renders it as bare text anyway. Name the property with `{@code}`
-// instead; the build is at zero javadoc warnings, so a new one is a mistake to
-// fix rather than noise. The annotations themselves resolve, because lombok is
-// on the classpath below.
+// The tree is built from each module's `delombok` output, not from src/main/java.
+// Javadoc runs no annotation processors, so it cannot parse Lombok's `onMethod_`
+// (`@Getter(onMethod_ = @JsonProperty("fScore"))`, which the generated resources
+// use) and fails with `cannot find symbol`. Delomboked sources have no Lombok
+// left in them, and as a side effect the generated getters, setters and builders
+// are documented too. The build is at zero javadoc warnings, so a new one is a
+// mistake to fix rather than noise.
 val javadocModules = subprojects.filter { file("${it.projectDir}/build.gradle.kts").exists() }
 
 // Javadoc needs the modules' dependencies on its classpath, and it has to get
@@ -366,16 +368,15 @@ tasks.register<Javadoc>("aggregateJavadoc") {
     group = "documentation"
     description = "Javadoc for every published module, as one cross-linked tree in build/docs/javadoc."
 
-    // Safe to read here: the `subprojects { }` block above runs during THIS
-    // script's evaluation, so `java-library` — and with it `sourceSets` — is
-    // already applied to each module by the time this line executes. The
-    // source dirs and the classpath are resolved later, at execution, so the
-    // modules' own build scripts still get to contribute to them.
-    val mainSourceSets =
-        javadocModules.map {
-            it.extensions.getByType<SourceSetContainer>().getByName("main")
-        }
-    source(mainSourceSets.map { it.allJava })
+    // Each module's `delombok` output in place of its own sources. Safe to look
+    // up here: the `subprojects { }` block above runs during THIS script's
+    // evaluation, so every module with Java sources already has its `delombok`
+    // task by the time this line executes. Its source dirs and classpath are
+    // read later, at execution, so the modules' own build scripts still get to
+    // contribute to them.
+    val delombokTasks = javadocModules.mapNotNull { it.tasks.findByName("delombok") }
+    dependsOn(delombokTasks)
+    source(delombokTasks.map { it.outputs.files })
     classpath = aggregateJavadocClasspath
     setDestinationDir(
         layout.buildDirectory
