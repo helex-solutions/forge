@@ -102,8 +102,8 @@ public abstract class Composition extends DomainResource {
     }
 
     /**
-     * {@code Composition.section} — one section of the document; recursive through {@link
-     * #section}. Validation: {@code cmp-1} and {@code cmp-2}.
+     * {@code Composition.section} — one section of the document; recursive through {@code
+     * section}. Validation: {@code cmp-1} and {@code cmp-2}.
      */
     @Getter
     @Setter
@@ -469,8 +469,8 @@ public abstract class Composition extends DomainResource {
         }
 
         /**
-         * {@code Composition.section} — one section of the document; recursive through {@link
-         * #section}. Validation: {@code cmp-1} and {@code cmp-2}.
+         * {@code Composition.section} — one section of the document; recursive through {@code
+         * section}. Validation: {@code cmp-1} and {@code cmp-2}.
          */
         @Getter
         @Setter

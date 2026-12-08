@@ -77,7 +77,7 @@ public abstract class ArtifactAssessment extends DomainResource {
 
     /**
      * {@code ArtifactAssessment.content} — one comment, classifier, rating, container, response or
-     * change request; recursive through {@link #component}.
+     * change request; recursive through {@code component}.
      */
     @Getter
     @Setter
@@ -146,7 +146,7 @@ public abstract class ArtifactAssessment extends DomainResource {
 
         /**
          * {@code ArtifactAssessment.content} — one comment, classifier, rating, container, response or
-         * change request; recursive through {@link #component}.
+         * change request; recursive through {@code component}.
          */
         @Getter
         @Setter

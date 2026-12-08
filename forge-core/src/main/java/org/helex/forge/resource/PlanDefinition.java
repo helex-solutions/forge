@@ -44,7 +44,7 @@ import org.helex.forge.validation.ValidationError;
  * {@code PathwayDefinition} / {@code RecommendationDefinition}).
  *
  * <p>Hand-written in FHIR <b>R5</b> shape, one class, no R4 variant: {@code versionAlgorithm[x]},
- * {@code subject[x]}, {@code copyrightLabel}, {@code asNeeded[x]}, typed {@link Actor}, {@link
+ * {@code subject[x]}, {@code copyrightLabel}, {@code asNeeded[x]}, typed {@link R5.Actor}, {@link
  * Goal} (with {@link Goal.Target}) and the recursive {@link Action} tree ({@code trigger},
  * {@code condition}, {@code input}/{@code output}, {@code relatedAction}, {@code participant},
  * {@code definition[x]}, {@code dynamicValue}, nested {@code action}). R4 wire output is an edge
@@ -165,7 +165,7 @@ public abstract class PlanDefinition extends DomainResource {
     }
 
     /**
-     * {@code PlanDefinition.action} — one step of the plan; recursive through {@link #action}.
+     * {@code PlanDefinition.action} — one step of the plan; recursive through {@code action}.
      *
      * <p>The FHIR {@code definition[x]} choice is one field per slot ({@link #definitionCanonical},
      * {@link #definitionUri}); {@link #validate} rejects both populated at once.
@@ -1105,7 +1105,7 @@ public abstract class PlanDefinition extends DomainResource {
         }
 
         /**
-         * {@code PlanDefinition.action} — one step of the plan; recursive through {@link #action}.
+         * {@code PlanDefinition.action} — one step of the plan; recursive through {@code action}.
          *
          * <p>The FHIR {@code definition[x]} choice is one field per slot ({@link #definitionCanonical},
          * {@link #definitionUri}); {@link #validate} rejects both populated at once.

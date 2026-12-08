@@ -65,14 +65,23 @@ class ForgeElementOrderTest {
         assertThat(json).isEqualTo("{\"beta\":2,\"alpha\":1}");
     }
 
-    /** Declares beta before alpha, so a blind sort would be visible. */
+    /**
+     * Declares beta before alpha, so a blind sort would be visible.
+     *
+     * <p>The fields are what fix that order. Jackson collects fields before getters, and the JVM
+     * returns fields in declaration order; it returns methods in no particular order, so with getters
+     * alone the expected JSON depended on the run (it failed CI once).
+     */
     public static final class Unmodelled {
+        private final int beta = 2;
+        private final int alpha = 1;
+
         public int getBeta() {
-            return 2;
+            return beta;
         }
 
         public int getAlpha() {
-            return 1;
+            return alpha;
         }
     }
 }
