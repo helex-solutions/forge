@@ -63,7 +63,6 @@ spotless {
     }
     kotlinGradle {
         target("**/*.gradle.kts")
-        // A plain string, so Dependabot does not see it: bump by hand.
         ktlint("1.8.0")
     }
 }
